@@ -19,6 +19,7 @@ import {
 } from "./auth.js";
 import { stopEmailCountdown, clearCodeTimer } from "./busy.js";
 import { stopReverseCountdown, stopReversePolling } from "./auth.js";
+import { applyQrConfig, startQr } from "./qr.js";
 
 export function applyConfig(config) {
     if (!config || typeof config !== "object") return;
@@ -82,11 +83,28 @@ export function applyConfig(config) {
             dom.toLogin.style.display = "none";
         }
         setPageImmediate(config.only);
+    } else if (config.only === "qr") {
+        // 纯扫码弹窗：锁死在扫码页，不显示 tabs。
+        // 手机上扫码没有意义 → 不锁，保持 readQuery 已经降级好的普通登录页。
+        if (state.qrEnabled) {
+            state.lockedPage = "qr";
+            dom.card.setAttribute("data-only", "qr");
+            dom.tabs.hidden = true;
+            dom.tabs.style.display = "none";
+            if (dom.toLogin) {
+                dom.toLogin.hidden = true;
+                dom.toLogin.style.display = "none";
+            }
+            setPageImmediate("qr");
+        }
     } else if (config.only !== undefined) {
         state.lockedPage = null;
         dom.card.removeAttribute("data-only");
-        dom.tabs.hidden = false;
-        dom.tabs.style.display = "";
+        // 扫码页没有 tab：别在这里把它重新打开
+        if (state.page !== "qr") {
+            dom.tabs.hidden = false;
+            dom.tabs.style.display = "";
+        }
         if (dom.toLogin) {
             const hidden = state.config.hideSwitch;
             dom.toLogin.hidden = hidden;
@@ -94,6 +112,8 @@ export function applyConfig(config) {
         }
     }
     if (config.customStyle) applyCustomStyle(config.customStyle);
+    // 扫码入口 / 回退开关（与第三方登录配置分开）
+    applyQrConfig(config);
     state.configReady = true;
     translatePage();
     reveal();
@@ -103,6 +123,10 @@ export function applyConfig(config) {
         requestAnimationFrame(() =>
             playEntryAnimation(state.config.enterAnimation),
         );
+    }
+    // 以 tab=qr / only=qr 打开时，等宿主把 appId 传进来再申请票据
+    if (state.page === "qr" && !state.qrBooted) {
+        startQr();
     }
 }
 
@@ -160,6 +184,24 @@ export function onMessage(event) {
             resolveParent(data.messageId, true, data.data);
             break;
         case "registerCompleteFailure":
+            resolveParent(data.messageId, false, null, data);
+            break;
+        case "qrCreateSuccess":
+            resolveParent(data.messageId, true, data.data);
+            break;
+        case "qrCreateFailure":
+            resolveParent(data.messageId, false, null, data);
+            break;
+        case "qrPollSuccess":
+            resolveParent(data.messageId, true, data.data);
+            break;
+        case "qrPollFailure":
+            resolveParent(data.messageId, false, null, data);
+            break;
+        case "qrCancelSuccess":
+            resolveParent(data.messageId, true, data.data);
+            break;
+        case "qrCancelFailure":
             resolveParent(data.messageId, false, null, data);
             break;
         case "loginSuccess":

@@ -1,6 +1,6 @@
 import { PRODUCE } from "./produce.js";
 
-import { ONLINE_BASE, API_BASE } from "../shared/config/api.js";
+import { ONLINE_BASE, API_BASE, API_QR } from "../shared/config/api.js";
 export { ONLINE_BASE, API_BASE };
 
 export const SCRIPT_URL = (() => {
@@ -34,6 +34,7 @@ export const URLPATH = {
         REFRESH: "/api/ayonline/refresh",
         CHANGEPASSWORD: "/api/ayonline/change-password",
         SENDMAILCODE: "/api/ayonline/send-verification",
+        QR: API_QR,
     },
     MODALPAGE: {
         PAGE: MODAL_URL,

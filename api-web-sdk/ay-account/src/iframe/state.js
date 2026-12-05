@@ -35,4 +35,16 @@ export const state = {
     reverseCountdownTimer: null,
     reversePolling: false,
     reverseVerified: false,
+    // ---- 扫码登录（与第三方登录完全独立）----
+    qrEnabled: true, // 只在初始化时按「是否手机 UI」定一次；手机上入口会被直接移除
+    qrAllowFallback: true, // 扫码页是否允许切回密码登录（宿主配置）
+    qrTicket: "",
+    qrPollToken: "",
+    qrScanToken: "",
+    qrStatus: "idle",
+    qrMessage: "",
+    qrBooted: false, // 本次打开是否已经申请过票据（避免 config 与兜底定时器重复 create）
+    qrTimer: null,
+    qrCountdownTimer: null,
+    qrExpiresAt: 0,
 };

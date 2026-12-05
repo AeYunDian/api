@@ -1,3 +1,5 @@
+import { API_QR } from "../shared/config/api.js";
+
 export { API_BASE } from "../shared/config/api.js";
 
 export const API = {
@@ -6,6 +8,7 @@ export const API = {
     REGISTER_START: "/api/ayonline/register/verification/start",
     REGISTER_QUERY: "/api/ayonline/register/verification/query",
     SENDMAILCODE: "/api/ayonline/send-verification",
+    QR: API_QR,
 };
 export {
     OAUTH_NO_EMAIL,

@@ -27,7 +27,7 @@
  *   1500-1599  AI              ai.undz.cn
  *   1900-1999  通用 / 平台级
  *
- * 【已用号】1000-1023、1025、1026、1029、1040-1047
+ * 【已用号】1000-1023、1025、1026、1029、1040-1047、1064-1078
  * 【服务端不要占用】1024、1027-1039 —— 这些号由前端 SDK 内部使用
  *   （1024 取消人机验证；1027/1028 验证码发送；1030-1039 邮件与登录窗口），
  *   服务端一旦下发就会和客户端语义撞车。
@@ -189,6 +189,26 @@ export const GITHUB_PENDING_INVALID = 1071;
 /** 该 GitHub 已绑定其他账号 */
 export const GITHUB_ALREADY_BOUND = 1072;
 
+// ---------- 扫码登录（1073-1078，账号段） ----------
+
+/** 二维码票据不存在、已被消费或 pollToken 不匹配 */
+export const QR_TICKET_INVALID = 1073;
+
+/** 二维码票据已过期（默认 120 秒） */
+export const QR_TICKET_EXPIRED = 1074;
+
+/** 该二维码已被另一台设备扫描并绑定 */
+export const QR_ALREADY_SCANNED = 1075;
+
+/** 确认登录时当前设备未登录 */
+export const QR_NOT_LOGGED_IN = 1076;
+
+/** 登录确认已被取消（手机端或桌面端） */
+export const QR_CANCELED = 1077;
+
+/** 扫码登录相关接口触发限流 */
+export const QR_RATE_LIMITED = 1078;
+
 // ---------- 短链接（1100-1199，console.undz.cn） ----------
 
 /** 已达单用户短链数量上限（普通用户 100 条，管理员不限） */
@@ -282,6 +302,12 @@ export const ERROR_CODES = Object.freeze({
   GITHUB_NOT_CONFIGURED,
   GITHUB_PENDING_INVALID,
   GITHUB_ALREADY_BOUND,
+  QR_TICKET_INVALID,
+  QR_TICKET_EXPIRED,
+  QR_ALREADY_SCANNED,
+  QR_NOT_LOGGED_IN,
+  QR_CANCELED,
+  QR_RATE_LIMITED,
   LINK_LIMIT_REACHED,
   LINK_INVALID_TARGET,
   LINK_CODE_TAKEN,
@@ -347,6 +373,12 @@ export const ERROR_MESSAGES = Object.freeze({
   [GITHUB_NOT_CONFIGURED]: "GitHub OAuth is not configured",
   [GITHUB_PENDING_INVALID]: "GitHub registration session is invalid or expired",
   [GITHUB_ALREADY_BOUND]: "This GitHub account is already bound to another user",
+  [QR_TICKET_INVALID]: "QR code is invalid or already used",
+  [QR_TICKET_EXPIRED]: "QR code has expired",
+  [QR_ALREADY_SCANNED]: "QR code has been scanned by another device",
+  [QR_NOT_LOGGED_IN]: "Sign in before confirming this login",
+  [QR_CANCELED]: "Login confirmation was canceled",
+  [QR_RATE_LIMITED]: "Too many requests, please try again later",
   [LINK_LIMIT_REACHED]: "Short link limit reached",
   [LINK_INVALID_TARGET]: "Invalid target URL",
   [LINK_CODE_TAKEN]: "Short code already taken",
@@ -376,6 +408,8 @@ export const ERROR_STATUS = Object.freeze({
   // GitHub 登录（1064-1072）
   1064: 400, 1065: 400, 1066: 502, 1067: 400, 1068: 409,
   1069: 403, 1070: 503, 1071: 401, 1072: 409,
+  // 扫码登录（1073-1078）
+  1073: 400, 1074: 410, 1075: 409, 1076: 401, 1077: 403, 1078: 429,
   // 短链接（1100-1199）
   1100: 403, 1101: 400, 1102: 409, 1103: 400, 1104: 404, 1105: 410,
   1106: 401, 1107: 403, 1108: 403, 1109: 403, 1110: 429, 1111: 400,

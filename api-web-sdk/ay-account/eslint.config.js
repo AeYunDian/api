@@ -17,6 +17,7 @@ export default [
                 ...globals.browser,
                 __AY_VERSION__: "readonly",
                 __AY_PRODUCE__: "readonly",
+                __AY_QR_APP_ID__: "readonly",
             },
         },
         rules: {

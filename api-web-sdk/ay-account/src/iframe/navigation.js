@@ -20,22 +20,22 @@ export function setStageHeight(pageName = state.page) {
 
 export function updateChrome(page) {
     dom.card.setAttribute("data-page", page);
-    const tabPage = page === "register" ? "register" : "login";
-    dom.tabs.setAttribute("data-active", tabPage);
+
+    // 扫码页不是 tab：进入后隐藏 tabs（避免「登录/注册」与扫码页并列的语义混乱）。
+    // lockedPage（only=login/register/qr）同样隐藏 tabs。
+    const tabPage =
+        page === "register" ? "register" : page === "login" ? "login" : null;
+    const hideTabs = tabPage === null || Boolean(state.lockedPage);
+    dom.tabs.hidden = hideTabs;
+    dom.tabs.style.display = hideTabs ? "none" : "";
+    if (tabPage) dom.tabs.setAttribute("data-active", tabPage);
     dom.tabLogin.setAttribute("aria-selected", String(tabPage === "login"));
-    dom.tabRegister.setAttribute(
-        "aria-selected",
-        String(tabPage === "register"),
-    );
-    pages.login.setAttribute("aria-hidden", String(page !== "login"));
-    pages.register.setAttribute("aria-hidden", String(page !== "register"));
-    pages.email.setAttribute("aria-hidden", String(page !== "email"));
-    pages.reverse.setAttribute("aria-hidden", String(page !== "reverse"));
-    pages.oauth.setAttribute("aria-hidden", String(page !== "oauth"));
-    pages.oauthWarning.setAttribute(
-        "aria-hidden",
-        String(page !== "oauthWarning"),
-    );
+    dom.tabRegister.setAttribute("aria-selected", String(tabPage === "register"));
+
+    Object.keys(pages).forEach((key) => {
+        const el = pages[key];
+        if (el) el.setAttribute("aria-hidden", String(key !== page));
+    });
 }
 
 export function shouldAutoFocus() {

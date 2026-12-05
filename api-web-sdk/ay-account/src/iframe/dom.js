@@ -61,6 +61,14 @@ export const dom = {
     footer: document.querySelector(".footer"),
     toLogin: document.querySelector("#toLogin"),
     toast: document.querySelector("#toast"),
+    // ---- 扫码登录 ----
+    qrEntry: document.querySelector("#qrEntry"),
+    qrImage: document.querySelector("#qrImage"),
+    qrMask: document.querySelector("#qrMask"),
+    qrStatus: document.querySelector("#qrStatus"),
+    qrCountdown: document.querySelector("#qrCountdown"),
+    qrRefresh: document.querySelector("#qrRefresh"),
+    qrBack: document.querySelector("#qrBack"),
 };
 
 export const pages = {
@@ -70,4 +78,5 @@ export const pages = {
     reverse: document.querySelector("#page-reverse"),
     oauth: dom.oauthPage,
     oauthWarning: dom.oauthWarningPage,
+    qr: document.querySelector("#page-qr"),
 };

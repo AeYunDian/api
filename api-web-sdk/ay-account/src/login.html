@@ -247,6 +247,16 @@
                                 <span data-i18n="btn.login">登录</span>
                             </button>
 
+                            <!-- 扫码登录入口：独立的登录方式，与下面的第三方登录无关 -->
+                            <button
+                                type="button"
+                                class="btn btn--text"
+                                id="qrEntry"
+                                data-i18n="qr.entry"
+                            >
+                                扫码登录
+                            </button>
+
                             <button
                                 type="button"
                                 class="oauth-expand"
@@ -468,6 +478,83 @@
                                 >
                             </button>
                         </form>
+                    </section>
+
+                    <!-- ================= qr login（独立于第三方登录） ================= -->
+                    <section
+                        class="page"
+                        id="page-qr"
+                        data-page="qr"
+                        role="region"
+                        aria-label="扫码登录"
+                    >
+                        <div class="qr-page">
+                            <p class="page-subtitle" data-i18n="qr.subtitle">
+                                用手机扫码登录
+                            </p>
+
+                            <div class="qr-figure">
+                                <img id="qrImage" alt="" />
+                                <div class="qr-mask" id="qrMask" hidden>
+                                    <svg
+                                        class="qr-mask__check"
+                                        viewBox="0 0 48 48"
+                                        aria-hidden="true"
+                                    >
+                                        <circle
+                                            cx="24"
+                                            cy="24"
+                                            r="22"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="3"
+                                        />
+                                        <path
+                                            d="M14 25l7 7 13-15"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="4"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                    <span
+                                        class="qr-mask__text"
+                                        data-i18n="qr.scanned"
+                                        >已扫码，请在手机上确认登录</span
+                                    >
+                                </div>
+                            </div>
+
+                            <p
+                                class="qr-status"
+                                id="qrStatus"
+                                aria-live="polite"
+                            >
+                                等待扫码…
+                            </p>
+                            <p class="md-hint qr-countdown" id="qrCountdown"></p>
+                            <p class="qr-hint" data-i18n="qr.hint">
+                                打开手机相机扫描二维码
+                            </p>
+
+                            <button
+                                type="button"
+                                class="btn btn--ghost"
+                                id="qrRefresh"
+                                data-i18n="qr.refresh"
+                            >
+                                刷新二维码
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn--text"
+                                id="qrBack"
+                                data-i18n="qr.back"
+                            >
+                                返回账号登录
+                            </button>
+                        </div>
                     </section>
 
                     <!-- ================= traditional email verification ================= -->

@@ -1,5 +1,9 @@
 # 扫码登录（账户 SDK 内建）设计与实施方案 · v2
 
+> **状态：已实现（`ay-account` 3.3.0 / 2026-12）。**
+> 后端：`services/account/qr-login.js`、`routes/account-qr.js`、`qr_login_tickets`；
+> SDK：`iframe/qr.js`、`src/qr.js`（手机确认页）、`login({ mode: "qr" })`。
+
 > **三句话版本**
 >
 > 1. 扫码登录是**独立的登录方式**，和第三方登录（OAuth）完全分开：独立页面、独立模块、独立消息、独立文案。
@@ -200,8 +204,9 @@ export async function cleanExpiredQrTickets(db) {
 ## 6. 接口契约
 
 **统一前缀 `/api/ayonline/qr/*`，全部走 appId + SDK 版本闸门。**
-确认页由 webpack 构建，`X-App-Id` 用构建期常量（建议新开一个 `ayaccountqr_1701`，
-加进 `ALLOWED_APP_IDS`，这样扫码流量在日志和限流里能和账号中心本体分开）。
+确认页由 webpack 构建，`X-App-Id` 用构建期常量：值来自 `api-web-sdk/ay-account/.env` 的
+`QR_PAGE_APP_ID`（独立 id，例如 `ayaccountqr_1701`），由 `DefinePlugin` 注入 `__AY_QR_APP_ID__`，
+不在源码/构建配置里写死。**该 id 必须加入 `ALLOWED_APP_IDS`**，否则确认页请求会被闸门拒绝（1019）。
 
 **统一约定**：全部 `POST`、参数只走 JSON body、票据不进 URL（二维码里的 `#t=` 除外，
 fragment 不会发给服务端）；路径只在一处定义（`shared/config/api.js` 的 `API.QR`），
@@ -693,7 +698,7 @@ plugins: [
   new webpack.DefinePlugin({
     __AY_VERSION__: JSON.stringify(pkg.version),
     __AY_PRODUCE__: JSON.stringify(isProd),
-    __AY_QR_APP_ID__: JSON.stringify("ayaccountqr_1701"), // 新增：确认页的 appId
+    __AY_QR_APP_ID__: JSON.stringify(QR_PAGE_APP_ID), // 来自 .env，缺失时构建直接失败
   }),
   new CopyPlugin({
     patterns: [
@@ -716,7 +721,8 @@ plugins: [
 
 - `qr.js` 直接 `import { AyAccount } from "./sdk/ay-account.js"`，确认页自带一份 SDK（
   约 30 KB 未压缩），换取「不用管 `?v=` 参数、和主 SDK 同版本」。
-- `appId` / API 路径 / 版本号全部来自 `shared/config/` 与 `DefinePlugin`，**没有任何硬编码字面量**。
+- `appId` 来自 `.env` 的 `QR_PAGE_APP_ID`（webpack 构建期读取并校验，缺失直接报错），
+  API 路径来自 `shared/config/api.js`，版本号来自 `package.json` —— **源码与构建配置里没有硬编码字面量**。
 - 产物同步：`dist` → `api-vue/public/lib/ay-account/` 与 `api-assets/lib/ay-account/` 两份，
   含 `qr.html` / `qr.js` / `qr.min.js` / `qr.css`。
 
@@ -910,7 +916,7 @@ error.1073 … error.1078
 | `src/services/account/routes/account-session.js` | 把 `/login` 的签发段抽成 `issueSessionCookies()`（可选重构；先复制、后收敛） |
 | `src/shared/error-codes.js` | 1073–1078 + 消息 + 状态码 + 已用号注释 |
 | `src/index.js` | `scheduled()` 加 `cleanExpiredQrTickets(env.db)` |
-| `wrangler.toml` | `qr_limiter` / `qr_poll_limiter` 两个 binding；`ALLOWED_APP_IDS` 加 `ayaccountqr_1701` |
+| `wrangler.toml` | `qr_limiter` / `qr_poll_limiter` 两个 binding；`ALLOWED_APP_IDS` 加入 `ayaccountqr_1701`（确认页 appId） |
 | `README.md` | 环境变量/限流表补两行 |
 
 ### 13.2 SDK（`api-web-sdk/ay-account/`）
@@ -918,6 +924,8 @@ error.1073 … error.1078
 | 文件 | 改动 |
 |---|---|
 | `package.json` | `3.2.2` → `3.3.0` |
+| `.env` | **新增**：`QR_PAGE_APP_ID`（确认页独有 appId，`.env` 已被 gitignore） |
+| `webpack.config.cjs` | 读取 `.env`、校验 `QR_PAGE_APP_ID`、`qr` entry、`__AY_QR_APP_ID__`、`CopyPlugin` |
 | `src/shared/config/api.js` | `API.QR`（路径唯一来源） |
 | `src/sdk/urls.js` | 从 `API.QR` 取路径 |
 | `src/sdk/ay-account.js` | `login` 的 `mode`、`hideQrEntry`、`allowQrFallback`；`qrLogin` / `qrStart` / `_qr*` |
@@ -929,8 +937,7 @@ error.1073 … error.1078
 | `src/login.html` `src/login.css` | `#page-qr`、`#qrEntry`、`.qr-*` |
 | `src/shared/i18n/{zh-cn,zh-hk,en-us}.js` | `qr.*` + `error.1073..1078` |
 | `src/qr.html` `src/qr.js` `src/qr.css` | **新增**：手机确认页（自带 SDK） |
-| `webpack.config.cjs` | `qr` entry、`__AY_QR_APP_ID__`、`CopyPlugin` 三项 |
-| `README.md` | 公开 API 与文件表补扫码 |
+| `README.md` | 公开 API、`.env` 与文件表补扫码 |
 
 ### 13.3 产物与文档
 
@@ -938,7 +945,7 @@ error.1073 … error.1078
 |---|---|
 | `api-web-sdk/ay-account/dist/*` | `webpack --mode production` |
 | `api-vue/public/lib/ay-account/*` | 同步一份 |
-| `api-assets/lib/ay-account/*` | 同步一份（线上真正提供的目录）+ `qr/` |
+| `api-assets/lib/ay-account/*` | 同步一份（线上真正提供的目录），含 `qr.html` / `qr.min.js` / `qr.css` |
 | `docs/account.md` | 端点表补 `/api/ayonline/qr/*`，数据表补 `qr_login_tickets`，配置段补公共 TTL |
 | `docs/README.md` | 索引已含本文，无需改 |
 

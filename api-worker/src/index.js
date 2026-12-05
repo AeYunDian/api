@@ -4,6 +4,7 @@ import {
   handleIncomingReverseEmail,
   cleanExpiredReverseVerifications,
 } from "./shared/email-reverse-verify.js";
+import { cleanExpiredQrTickets } from "./services/account/qr-login.js";
 
 import uniAPI from "./services/gateway/uniAPI.js";
 import chatRoom from "./services/chat/ayChatRoom.js";
@@ -35,6 +36,7 @@ export default {
     await cleanExpiredKv(env.db);
     await cleanExpiredPsp(env.db);
     await cleanExpiredReverseVerifications(env.db);
+    await cleanExpiredQrTickets(env.db);
   },
   async email(message, env, ctx) {
     try {

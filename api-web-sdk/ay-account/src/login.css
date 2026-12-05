@@ -1567,6 +1567,107 @@ html[data-fill="true"] .ay-card {
     overflow-y: auto;
 }
 
+/* ---------- qr login ---------- */
+
+.qr-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-block: 4px 2px;
+    text-align: center;
+}
+
+.qr-figure {
+    position: relative;
+    inline-size: 220px;
+    block-size: 220px;
+    margin-block: 6px 2px;
+    padding: 10px;
+    border-radius: var(--md-sys-shape-corner-large);
+    /* 二维码必须白底黑块：固定白色，不跟随深色主题，否则大量扫码器识别失败 */
+    background: #ffffff;
+    box-shadow: var(--md-sys-elevation-level1);
+}
+
+.qr-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+
+.qr-mask {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1b7a3e;
+}
+
+.qr-mask[hidden] {
+    display: none;
+}
+
+.qr-mask__check {
+    inline-size: 56px;
+    block-size: 56px;
+    color: #2e9e52;
+}
+
+.qr-mask__text {
+    color: #1b5e34;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    font-weight: 600;
+}
+
+.qr-status {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+
+.qr-status[data-state="scanned"] {
+    color: #1b7a3e;
+}
+
+.qr-status[data-state="expired"],
+.qr-status[data-state="error"] {
+    color: var(--md-sys-color-error);
+}
+
+.qr-countdown {
+    margin: 0;
+    min-block-size: 16px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+.qr-hint {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+#qrRefresh {
+    inline-size: 100%;
+    margin-block-start: 4px;
+}
+
+#qrBack {
+    inline-size: 100%;
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

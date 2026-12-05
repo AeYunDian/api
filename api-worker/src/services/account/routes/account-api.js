@@ -9,8 +9,14 @@ import { handleAdminRoutes } from "./account-admin.js";
 import { handleSessionRoutes } from "./account-session.js";
 import { handleProfileRoutes } from "./account-profile.js";
 import { handleOauthAppRoutes } from "./account-oauth-apps.js";
+import { handleQrRoutes } from "./account-qr.js";
 
-const ROUTES = [handleSessionRoutes, handleProfileRoutes, handleOauthAppRoutes];
+const ROUTES = [
+  handleQrRoutes,
+  handleSessionRoutes,
+  handleProfileRoutes,
+  handleOauthAppRoutes,
+];
 
 export async function handleAccountApi({ request, env, url, path, method, cors }) {
   if (!path.startsWith("/api/ayonline/")) return null;

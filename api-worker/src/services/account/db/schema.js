@@ -370,6 +370,31 @@ async function initDatabase(db) {
         )
         .run();
     }
+    // 扫码登录票据：桌面创建 → 手机扫码/确认 → 桌面轮询换 Cookie（用完即删行）。
+    await db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS qr_login_tickets (
+            ticket_hash TEXT PRIMARY KEY,
+            poll_token_hash TEXT NOT NULL,
+            scan_token_hash TEXT,
+            status TEXT NOT NULL DEFAULT 'pending',
+            user_sub INTEGER,
+            scope TEXT NOT NULL DEFAULT 'trusted',
+            client_hint TEXT NOT NULL DEFAULT '',
+            app_id TEXT NOT NULL DEFAULT '',
+            ua_hint TEXT NOT NULL DEFAULT '',
+            created_at INTEGER NOT NULL,
+            scanned_at INTEGER,
+            confirmed_at INTEGER,
+            expires_at INTEGER NOT NULL
+        )`,
+      )
+      .run();
+    await db
+      .prepare(
+        `CREATE INDEX IF NOT EXISTS idx_qr_tickets_exp ON qr_login_tickets(expires_at)`,
+      )
+      .run();
     // 反向邮箱验证（修改邮箱等场景）：随账户库一起初始化，避免依赖运维后台手动建表。
     await initReverseVerifyTable(db);
     return { success: true, message: "Database initialized" };

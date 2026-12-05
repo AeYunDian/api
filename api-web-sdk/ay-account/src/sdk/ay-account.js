@@ -461,8 +461,104 @@ export class AyAccount {
     register(config = DEFAULT_WINDOW_CONFIG) {
         return this._openModal("register", config);
     }
+
+    /**
+     * 打开登录弹窗。
+     * @param {Object} [config] 窗口配置；`config.mode === "qr"` 时直接落在扫码页
+     */
     login(config = DEFAULT_WINDOW_CONFIG) {
-        return this._openModal("login", config);
+        const mode = config && config.mode === "qr" ? "qr" : "login";
+        return this._openModal(mode, config);
+    }
+
+    /**
+     * 纯扫码弹窗：不显示登录/注册 tab，默认只留扫码页。
+     * @param {Object} [config] 同 login()，可用 only 覆盖
+     */
+    qrLogin(config = {}) {
+        return this._openModal("qr", {
+            ...config,
+            only: config.only === undefined ? "qr" : config.only,
+        });
+    }
+
+    /**
+     * 无 UI 的扫码登录：宿主自己渲染二维码并等待结果。
+     * @param {Object} [options]
+     * @param {string} [options.hint] 展示用站点提示（服务端优先用 Origin）
+     * @returns {Promise<Object>} { ticket, pollToken, qrImage, qrUrl, expiresAt,
+     *                             waitForLogin(): Promise<user>, stop(): Promise<void> }
+     */
+    async qrStart(options = {}) {
+        const created = await this._qrCreate(options.hint);
+        const { ticket, pollToken, pollInterval = 2000 } = created;
+
+        let stopped = false;
+        let timer = null;
+        let rejectWait = null;
+
+        const waitForLogin = new Promise((resolve, reject) => {
+            rejectWait = reject;
+            const poll = async () => {
+                if (stopped) return;
+                try {
+                    const data = await this._qrPoll(ticket, pollToken);
+                    if (data.status === "confirmed" && data.user) {
+                        stopped = true;
+                        clearTimeout(timer);
+                        resolve({
+                            action: "login",
+                            success: true,
+                            code: 200,
+                            user: data.user,
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    stopped = true;
+                    clearTimeout(timer);
+                    reject(err);
+                    return;
+                }
+                timer = setTimeout(poll, pollInterval);
+            };
+            timer = setTimeout(poll, pollInterval);
+        });
+
+        return {
+            ...created,
+            waitForLogin,
+            async stop() {
+                if (stopped) return;
+                stopped = true;
+                clearTimeout(timer);
+                await this._qrCancel(ticket, pollToken).catch(() => {});
+                const err = new Error(this._t("qr.canceled"));
+                err.error_code = 1077;
+                rejectWait(err); // Promise 只会结算一次
+            },
+        };
+    }
+
+    _qrCreate(hint) {
+        return this._request(URLPATH.API.QR.CREATE, {
+            method: "POST",
+            body: { hint: String(hint || "").slice(0, 64) },
+        });
+    }
+
+    _qrPoll(ticket, pollToken) {
+        return this._request(URLPATH.API.QR.POLL, {
+            method: "POST",
+            body: { ticket, pollToken },
+        });
+    }
+
+    _qrCancel(ticket, pollToken) {
+        return this._request(URLPATH.API.QR.CANCEL, {
+            method: "POST",
+            body: { ticket, pollToken },
+        });
     }
 
     async _sendEmailCode(email, action = "register") {

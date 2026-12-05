@@ -1,6 +1,6 @@
 {
     "name": "ay-account",
-    "version": "3.2.2",
+    "version": "3.3.0",
     "description": "A self-contained Material Design 3 login surface for AyAccount. The surface uses MD3 color / type / shape / elevation / state tokens, with logical CSS properties (`inline-start` / `inline-end`) throughout.",
     "main": "main.js",
     "scripts": {

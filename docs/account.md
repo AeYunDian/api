@@ -85,6 +85,23 @@ const [status, user] = await checkAuth(request, env);
 | GET  | `/api/ayonline/verify`                      | Cookie         | 校验当前令牌                                                                 |
 | POST | `/api/ayonline/refresh`                     | Cookie/refresh | 换发 access_token，轮换 refresh_token                                        |
 
+### 扫码登录
+
+与第三方登录（`/api/auth/*`、`oauth_login`）完全独立：桌面出二维码，手机确认，桌面轮询换 Cookie。
+设计与取舍见 `docs/qr-login.md`。
+
+| 方法 | 路径                          | 登录态 | 说明                                                          |
+| ---- | ----------------------------- | ------ | ------------------------------------------------------------- |
+| POST | `/api/ayonline/qr/create`     | —      | 生成票据，返回 `qrImage`（SVG data URL）、`pollToken`、`expiresAt` |
+| POST | `/api/ayonline/qr/scan`       | —      | 手机确认页打开时调用，首次扫码绑定 `scanToken`                |
+| POST | `/api/ayonline/qr/poll`       | —      | 桌面 2 秒轮询；`confirmed` 时条件 DELETE 票据并写 Cookie      |
+| POST | `/api/ayonline/qr/confirm`    | Cookie | 手机确认/取消，带 `scope`（`trusted` / `public`）             |
+| POST | `/api/ayonline/qr/cancel`     | —      | 桌面取消（关闭弹窗、刷新二维码）                              |
+
+- 票据 120 秒过期，`qr_login_tickets` 行在签发 Cookie 的同一个请求里删除，过期行由 cron 清理。
+- `scope=public` 时 refresh token 与 Cookie `maxAge` 用 `REFRESH_TOKEN_TTL_PUBLIC`（30 天的一半）。
+- 确认页 `/lib/ay-account/qr.html#t=<ticket>` 自己装 SDK：未登录时直接 `sdk.login()`，不走 redirect。
+
 ### 资料与设备
 
 | 方法 | 路径                                | 登录态 | 说明                                                           |
@@ -143,6 +160,7 @@ scope：`openid` / `profile` / `email`，`userdata` 只返回被授权的字段�
 | `short_links`                          | 短链接（console / go 使用）                                    |
 | `app_kv_store`                         | 用 D1 模拟的 KV                                                |
 | `reverse_verify_tickets`               | 反向邮箱验证任务（`shared/email-reverse-verify.js`，改邮箱用） |
+| `qr_login_tickets`                     | 扫码登录票据（`pending|scanned|confirmed|canceled`，消费即删） |
 
 ## 闸门顺序
 

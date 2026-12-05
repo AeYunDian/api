@@ -38,6 +38,24 @@ namespace_id = "1001"
   limit = 50
   period = 10
 
+# 扫码登录：create / scan / confirm 共用，30 次/分钟
+[[ratelimits]]
+name = "qr_limiter"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# 扫码登录：poll 专用，60 次/分钟（正常 2 秒一次 = 30 次/分钟）
+[[ratelimits]]
+name = "qr_poll_limiter"
+namespace_id = "1004"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
 [assets]
 binding = "assets"
 directory = "../api-assets"

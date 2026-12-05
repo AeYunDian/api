@@ -16,6 +16,7 @@ Open `/lib/ay-account/demo.html` for a ready-to-run playground.
 | `build-min.mjs` / `build-min.bat`       | One-command regeneration of both min files.                          |
 | `demo.html`                             | Simple demo page for fullscreen / inline / theme / language / toast. |
 | `login.html`                            | The iframe login surface (inline + fullscreen, one responsive UI).   |
+| `qr.html` / `qr.js` / `qr.css`           | Mobile QR confirmation page (`/lib/ay-account/qr.html#t=...`).       |
 | `login.js`                              | The only UI script for `login.html` (strict mode, local toast).      |
 | `login.css`                             | MD3 design tokens + login/register/third-party pages.                |
 | `header-title.css` / `header-title.js`  | Original brand letter-wave effect.                                   |
@@ -49,14 +50,66 @@ Open `/lib/ay-account/demo.html` for a ready-to-run playground.
 `register(config)`, `logout()`, `verify()`, `refresh()`, `changePassword(old, new)`,
 `updateI18n()`, `changeLanguage()`, `close()` and `window.createAyAccount()` keep
 their previous behaviour. Extra optional fields: `theme`, `lang`, `autoClose`,
-`zIndex`, `height`, `only` (`"login"` / `"register"`), `hideFaq`, `hideSwitch`,
+`zIndex`, `height`, `only` (`"login"` / `"register"` / `"qr"`), `hideFaq`, `hideSwitch`,
 `scrim` (set `false` for a fully transparent desktop backdrop), `enter`
 (`"next" | "back" | "up" | "down" | "none"`, or `{ mobile, desktop }`;
 default `"back"`) and `fill` (embedded containers default to `true`;
 fullscreen defaults to `false`).
 
+## QR sign-in (3.3.0)
+
+QR sign-in is its own login method, independent from the OAuth providers:
+
+```js
+// fullscreen, lands on the QR page
+account.login({ mode: "qr" });
+
+// QR-only surface (no login/register tabs)
+account.qrLogin();
+
+// headless: render the QR yourself
+const qr = await account.qrStart({ hint: location.host });
+img.src = qr.qrImage;              // SVG data URL
+const user = await qr.waitForLogin();
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `mode: "qr"` | – | open the QR page instead of the password page |
+| `hideQrEntry` | `false` | hide the "扫码登录" entry on the password page |
+| `allowQrFallback` | `true` | let the user go back from the QR page to password sign-in |
+
+Behaviour notes:
+
+- The entry is **JS-managed**: on phone-sized viewports (`max-width: 720px`) the iframe
+  removes `#qrEntry` from the DOM at init and never restores it. Tablets/desktops keep it.
+- The QR page polls every 2 s; once the phone scans, it overlays a green check
+  ("已扫码，请在手机上确认登录").
+- The mobile confirm page (`/lib/ay-account/qr.html#t=<ticket>`) bundles this SDK and
+  signs the user in through `sdk.login()` when needed — no `redirect` parameter.
+- Confirming offers "personal device" (30 days refresh) vs "public device"
+  (half that, 15 days).
+
 The integrated toast is available as `account.toast` (`loading / success / error / hide`)
 and lives in a shadow root, so it does not add globals.
+
+## Build configuration (`.env`)
+
+The mobile QR confirm page needs its own `X-App-Id`. It is **not** hardcoded in
+source or in `webpack.config.cjs`; it is read at build time from `.env`:
+
+```ini
+# api-web-sdk/ay-account/.env  (gitignored)
+QR_PAGE_APP_ID=<your qr confirm-page app id>
+```
+
+- `.env` is gitignored (see the repo root `.gitignore`); create it locally.
+- `process.env.QR_PAGE_APP_ID` wins, so CI can do
+  `QR_PAGE_APP_ID=... npm run build`.
+- Missing value → the build fails with a clear message instead of shipping an
+  empty appId.
+- The same id must exist in the worker's `ALLOWED_APP_IDS`, otherwise the confirm
+  page gets `1019 INVALID_APP_ID`. It is a public identifier, not a secret.
 
 ## Build min files
 

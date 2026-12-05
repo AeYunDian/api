@@ -1,0 +1,281 @@
+/* ============================================================
+   AyAccount · 手机扫码确认页（/lib/ay-account/qr.html）
+   独立样式：不依赖 login.css，页面只做「看票 → 确认」这一件事。
+   ============================================================ */
+
+:root {
+    --qr-bg: #f3f6fb;
+    --qr-surface: #ffffff;
+    --qr-text: #18202b;
+    --qr-muted: #5d6a7c;
+    --qr-border: #dbe2ec;
+    --qr-soft: #eef2f8;
+    --qr-primary: #0061a4;
+    --qr-on-primary: #ffffff;
+    --qr-ok: #1b7a3e;
+    --qr-error: #ba1a1a;
+    --qr-radius: 24px;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --qr-bg: #0e1218;
+        --qr-surface: #171d26;
+        --qr-text: #e6ebf2;
+        --qr-muted: #9aa7b8;
+        --qr-border: #313b4b;
+        --qr-soft: #202836;
+        --qr-primary: #9ecaff;
+        --qr-on-primary: #003258;
+        --qr-ok: #7fdc9f;
+        --qr-error: #ffb4ab;
+        color-scheme: dark;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-block-size: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+    background: var(--qr-bg);
+    color: var(--qr-text);
+    font-family:
+        "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+        system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+}
+
+.qr-card {
+    inline-size: 100%;
+    max-inline-size: 400px;
+    padding: 22px 20px 20px;
+    border: 1px solid var(--qr-border);
+    border-radius: var(--qr-radius);
+    background: var(--qr-surface);
+    box-shadow: 0 10px 34px rgba(20, 40, 70, 0.1);
+}
+
+.qr-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 14px;
+    color: var(--qr-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.qr-brand__logo {
+    display: inline-flex;
+    inline-size: 22px;
+    block-size: 22px;
+    color: var(--qr-primary);
+}
+
+.qr-brand__logo svg {
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.qr-state {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body[data-state="loading"] #state-loading,
+body[data-state="confirm"] #state-confirm,
+body[data-state="needLogin"] #state-needLogin,
+body[data-state="done"] #state-done,
+body[data-state="canceled"] #state-canceled,
+body[data-state="already"] #state-already,
+body[data-state="invalid"] #state-invalid {
+    display: flex;
+}
+
+.qr-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.qr-text {
+    margin: 0;
+    color: var(--qr-muted);
+    font-size: 14px;
+}
+
+.qr-spinner {
+    inline-size: 34px;
+    block-size: 34px;
+    margin-block: 6px;
+    border: 3px solid var(--qr-soft);
+    border-block-start-color: var(--qr-primary);
+    border-radius: 50%;
+    animation: qr-spin 0.9s linear infinite;
+}
+
+@keyframes qr-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.qr-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--qr-border);
+    border-radius: 16px;
+    background: var(--qr-soft);
+}
+
+.qr-avatar {
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    background: var(--qr-surface);
+    object-fit: cover;
+}
+
+.qr-user__meta {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    gap: 2px;
+}
+
+.qr-user__meta strong {
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.qr-site {
+    color: var(--qr-muted);
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.qr-scope {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--qr-border);
+    border-radius: 16px;
+}
+
+.qr-scope legend {
+    padding-inline: 6px;
+    color: var(--qr-muted);
+    font-size: 12px;
+}
+
+.qr-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.qr-option input {
+    inline-size: 16px;
+    block-size: 16px;
+    accent-color: var(--qr-primary);
+}
+
+.qr-error {
+    margin: 0;
+    color: var(--qr-error);
+    font-size: 13px;
+}
+
+.qr-error[hidden] {
+    display: none;
+}
+
+.qr-btn {
+    inline-size: 100%;
+    min-block-size: 46px;
+    padding-inline: 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--qr-soft);
+    color: var(--qr-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.qr-btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+}
+
+.qr-btn:focus-visible {
+    outline: 2px solid var(--qr-primary);
+    outline-offset: 2px;
+}
+
+.qr-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.qr-btn--primary {
+    background: var(--qr-primary);
+    color: var(--qr-on-primary);
+}
+
+.qr-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 52px;
+    block-size: 52px;
+    margin-block: 4px;
+    border-radius: 50%;
+    background: var(--qr-soft);
+    color: var(--qr-muted);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.qr-badge--ok {
+    background: var(--qr-ok);
+    color: #ffffff;
+}
+
+@media (max-width: 380px) {
+    .qr-card {
+        padding: 18px 14px 16px;
+        border-radius: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qr-spinner {
+        animation-duration: 2.4s;
+    }
+}

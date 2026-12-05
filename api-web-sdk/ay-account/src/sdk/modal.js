@@ -23,8 +23,12 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
     const theme = normalizeTheme(opts.theme || sdk.theme);
     const openLang = opts.lang || sdk.lang;
     const only =
-        opts.only === "login" || opts.only === "register" ? opts.only : null;
-    const initialMode = only || (mode === "register" ? "register" : "login");
+        opts.only === "login" || opts.only === "register" || opts.only === "qr"
+            ? opts.only
+            : null;
+    const initialMode =
+        only ||
+        (mode === "register" ? "register" : mode === "qr" ? "qr" : "login");
     const isMobileSheet =
         window.matchMedia &&
         (window.matchMedia("(max-width: 720px)").matches ||
@@ -161,6 +165,8 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
             hideClose: !!opts.hideClose,
             hideFaq: !!opts.hideFaq,
             hideSwitch: !!opts.hideSwitch,
+            hideQrEntry: !!opts.hideQrEntry,
+            allowQrFallback: opts.allowQrFallback !== false,
             only,
             fill,
             enterAnimation,
@@ -370,6 +376,69 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
                                 message:
                                     err.message ||
                                     sdk._t("common.register_failure"),
+                                code: err.error_code || "unknown",
+                            });
+                        });
+                    break;
+
+                case "qrCreate":
+                    sdk._qrCreate(data.hint)
+                        .then((result) => {
+                            sdk._postToIframe({
+                                action: "qrCreateSuccess",
+                                messageId: data.messageId,
+                                data: result,
+                            });
+                        })
+                        .catch((err) => {
+                            sdk._postToIframe({
+                                action: "qrCreateFailure",
+                                messageId: data.messageId,
+                                message:
+                                    err.message ||
+                                    sdk._t("common.network_error"),
+                                code: err.error_code || "unknown",
+                            });
+                        });
+                    break;
+
+                case "qrPoll":
+                    sdk._qrPoll(data.ticket, data.pollToken)
+                        .then((result) => {
+                            sdk._postToIframe({
+                                action: "qrPollSuccess",
+                                messageId: data.messageId,
+                                data: result,
+                            });
+                        })
+                        .catch((err) => {
+                            sdk._postToIframe({
+                                action: "qrPollFailure",
+                                messageId: data.messageId,
+                                message:
+                                    err.message ||
+                                    sdk._t("common.network_error"),
+                                code: err.error_code || "unknown",
+                            });
+                        });
+                    break;
+
+                case "qrCancel":
+                    sdk._qrCancel(data.ticket, data.pollToken)
+                        .then((result) => {
+                            sdk._postToIframe({
+                                action: "qrCancelSuccess",
+                                messageId: data.messageId,
+                                data: result,
+                            });
+                        })
+                        .catch((err) => {
+                            sdk._postToIframe({
+                                action: "qrCancelFailure",
+                                messageId: data.messageId,
+                                message:
+                                    err.message ||
+                                    sdk._t("common.network_error"),
                                 code: err.error_code || "unknown",
                             });
                         });

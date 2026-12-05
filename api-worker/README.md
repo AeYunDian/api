@@ -43,8 +43,10 @@ npx wrangler deploy --dry-run --outdir ../.dryrun-check
 | `env.STORAGE_BUCKET` | R2（`exm`） | 文件管理的实际存储 |
 | `env.AI` | Workers AI | `ai.js` / `yzh.ai.js` |
 | `env.limiter` | Rate limit（50 次 / 10 秒） | 反馈提交、埋点采集 |
+| `env.qr_limiter` | Rate limit（30 次 / 60 秒） | 扫码登录 create / scan / confirm |
+| `env.qr_poll_limiter` | Rate limit（60 次 / 60 秒） | 扫码登录 poll |
 | `env.assets` | Static Assets（`../api-assets`） | 前端 SPA 与静态页，`run_worker_first = true` |
-| cron | `*/30 * * * *` | 清理过期 KV 与中继离线队列 |
+| cron | `*/30 * * * *` | 清理过期 KV、中继离线队列、反向邮箱验证、扫码票据 |
 
 `compatibility_date = 2026-06-29` + `nodejs_compat`。
 
@@ -57,7 +59,7 @@ npx wrangler deploy --dry-run --outdir ../.dryrun-check
 |---|---|---|
 | `JWT_KEY` | 是 | 账号中心签发/校验 access_token 的 HS256 密钥 |
 | `KEY` | 是 | 超管密钥：`/api/ayonline/init`、`/api/kv/initdb`、聊天室管理 |
-| `ALLOWED_APP_IDS` | 是 | `X-App-Id` 白名单，**逗号分隔的字符串**（代码用 `.includes` 判断） |
+| `ALLOWED_APP_IDS` | 是 | `X-App-Id` 白名单，**逗号分隔的字符串**（代码用 `.includes` 判断）；扫码确认页用独立 id `ayaccountqr_1701`，必须加进来，否则确认页 1019 |
 | `MAIL_SEND_DOMAIN` / `MAIL_API_KEY` | 是 | 发验证码用的邮件服务 |
 | `GTCODEMAP` / `GTCODE` | 是 | GeeTest：`{captcha_id: private_key}` 的 JSON、`[register_id, login_id]` 的 JSON |
 | `YZHYZXY_CLIENT_ID` / `YZHYZXY_CLIENT_SECRET` | 第三方登录用 | Yzhyzxy OAuth |

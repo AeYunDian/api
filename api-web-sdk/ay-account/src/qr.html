@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>AyAccount QrLogin</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="./qr.css?v=__AY_VERSION__" />
+</head>
+
+<body data-state="loading">
+    <main class="qr-card" id="card">
+        <header class="qr-brand">
+            <span class="qr-brand__logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+            </span>
+            <span class="qr-brand__name">AyAccount</span>
+        </header>
+
+        <section class="qr-state" id="state-loading">
+            <div class="qr-spinner" aria-hidden="true"></div>
+            <p class="qr-text" data-text="loading">正在读取二维码…</p>
+        </section>
+
+        <section class="qr-state" id="state-confirm">
+            <h1 class="qr-title" data-text="confirmTitle">确认登录</h1>
+            <p class="qr-text" data-text="confirmDesc">
+                请确认下方信息，登录后这台设备将保持登录状态
+            </p>
+
+            <div class="qr-user">
+                <img class="qr-avatar" id="userAvatar" alt="" />
+                <div class="qr-user__meta">
+                    <strong id="userName"></strong>
+                    <span class="qr-site" id="siteHint"></span>
+                </div>
+            </div>
+
+            <fieldset class="qr-scope">
+                <legend data-text="scopeTitle">这台设备是？</legend>
+                <label class="qr-option">
+                    <input type="radio" name="scope" value="trusted" checked />
+                    <span data-text="scopeTrusted">私人设备</span>
+                </label>
+                <label class="qr-option">
+                    <input type="radio" name="scope" value="public" />
+                    <span data-text="scopePublic">公共设备（15 天后需重新验证）</span>
+                </label>
+            </fieldset>
+
+            <p class="qr-error" id="confirmError" hidden></p>
+
+            <button type="button" class="qr-btn qr-btn--primary" id="confirmBtn" data-text="confirmBtn">
+                确认登录
+            </button>
+            <button type="button" class="qr-btn" id="cancelBtn" data-text="cancelBtn">
+                取消
+            </button>
+        </section>
+
+        <section class="qr-state" id="state-needLogin">
+            <p class="qr-text" data-text="needLogin">
+                请先登录 AyAccount
+            </p>
+            <button type="button" class="qr-btn qr-btn--primary" id="loginBtn" data-text="loginBtn">
+                登录 AyAccount
+            </button>
+        </section>
+
+        <section class="qr-state" id="state-done">
+            <div class="qr-badge qr-badge--ok" aria-hidden="true">✓</div>
+            <p class="qr-text" data-text="done">已确认，请回到电脑继续</p>
+        </section>
+
+        <section class="qr-state" id="state-canceled">
+            <div class="qr-badge" aria-hidden="true">×</div>
+            <p class="qr-text" data-text="canceled">已取消</p>
+        </section>
+
+        <section class="qr-state" id="state-already">
+            <div class="qr-badge" aria-hidden="true">!</div>
+            <p class="qr-text" data-text="already">
+                该二维码已被其他设备扫描
+            </p>
+        </section>
+
+        <section class="qr-state" id="state-invalid">
+            <div class="qr-badge" aria-hidden="true">!</div>
+            <p class="qr-text" data-text="invalid">
+                二维码已失效，请在电脑上刷新
+            </p>
+        </section>
+    </main>
+
+    <script type="module">
+        try {
+            await import("./qr.min.js?v=__AY_VERSION__");
+        } catch {
+            await import("./qr.js?v=__AY_VERSION__");
+        }
+    </script>
+</body>
+
+</html>

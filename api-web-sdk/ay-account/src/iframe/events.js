@@ -20,6 +20,7 @@ import {
     handleProviderClick,
 } from "./auth.js";
 import { $, $$ } from "./utils.js";
+import { enterQr, leaveQr, refreshQr, closeQr } from "./qr.js";
 
 export function toggleAgreement(container) {
     if (!container || state.busy) return;
@@ -99,15 +100,18 @@ export function bindEvents() {
 
     dom.tabLogin.addEventListener("click", () => {
         if (state.busy) return;
+        if (state.page === "qr") closeQr();
         navigate("login", "back");
     });
     dom.tabRegister.addEventListener("click", () => {
         if (state.busy) return;
+        if (state.page === "qr") closeQr();
         navigate("register", "next");
     });
 
     $("#toLogin").addEventListener("click", () => {
         if (state.busy) return;
+        if (state.page === "qr") closeQr();
         navigate("login", "back");
     });
 
@@ -139,6 +143,16 @@ export function bindEvents() {
     if (dom.sendCodeBtn) {
         dom.sendCodeBtn.addEventListener("click", sendEmailCode);
     }
+
+    // ---- 扫码登录：入口 / 返回 / 刷新（与第三方登录互不相关）----
+    if (dom.qrEntry) {
+        dom.qrEntry.addEventListener("click", () => {
+            if (state.busy) return;
+            enterQr();
+        });
+    }
+    if (dom.qrBack) dom.qrBack.addEventListener("click", leaveQr);
+    if (dom.qrRefresh) dom.qrRefresh.addEventListener("click", refreshQr);
 
     dom.emailVerifyForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -174,6 +188,7 @@ export function bindEvents() {
 
     dom.closeBtn.addEventListener("click", () => {
         if (state.busy) return;
+        if (state.page === "qr") closeQr();
         if (window.parent === window) {
             if (typeof window.close === "function") window.close();
         } else {
@@ -202,6 +217,7 @@ export function bindEvents() {
 
     window.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || state.busy) return;
+        if (state.page === "qr") closeQr();
         if (window.parent !== window) postToParent({ action: "closeWindow" });
     });
 }

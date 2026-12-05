@@ -7,7 +7,12 @@ const JWT_ALG = "HS256";
 const ACCESS_TOKEN_EXPIRES_IN = "10m"; // 访问令牌有效期
 const OAUTH_TOKEN_EXPIRES_IN = 300; // Oauth token 有效期 5m
 const REFRESH_TOKEN_TTL = 60 * 60 * 24 * 30; // 刷新令牌有效期（秒），30天
+const REFRESH_TOKEN_TTL_PUBLIC = 60 * 60 * 24 * 15; // 公共设备：普通刷新令牌的一半，15天
 const OAUTH_REFRESH_TOKEN_TTL = 60 * 60 * 24 * 15; // OAuth客户端刷新令牌有效期（秒），15天
+const QR_TICKET_TTL = 120; // 扫码登录票据有效期（秒）
+const QR_POLL_INTERVAL = 2000; // 桌面端轮询间隔（毫秒）
+const QR_TICKET_CLEANUP_GRACE = 300; // 过期票据保留多久再清理（秒），留排障窗口
+const QR_TICKET_MAX_UA = 120; // 票据里记录的桌面 UA 截断长度
 const PBKDF2_ITERATIONS = 100000;
 const PBKDF2_HASH = "SHA-256";
 const SALT_LENGTH = 16; // 字节
@@ -167,7 +172,12 @@ export {
   ACCESS_TOKEN_EXPIRES_IN,
   OAUTH_TOKEN_EXPIRES_IN,
   REFRESH_TOKEN_TTL,
+  REFRESH_TOKEN_TTL_PUBLIC,
   OAUTH_REFRESH_TOKEN_TTL,
+  QR_TICKET_TTL,
+  QR_POLL_INTERVAL,
+  QR_TICKET_CLEANUP_GRACE,
+  QR_TICKET_MAX_UA,
   PBKDF2_ITERATIONS,
   PBKDF2_HASH,
   SALT_LENGTH,
