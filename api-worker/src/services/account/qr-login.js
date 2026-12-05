@@ -25,7 +25,8 @@ import {
 
 // 确认页固定挂在账号中心同域下（与 login.html 同级），产物由 SDK 构建同步。
 const ONLINE_BASE = "https://online.undz.cn";
-const QR_PAGE_PATH = "/lib/ay-account/qr.html";
+const QR_PAGE_PATH = "/lib/ay-account/qr";
+// 不带 .html ，因为HTML属于静态资源，如果访问 /lib/ay-account/qr.html env.ASSETS.fetch() 会返回重定向到 /lib/ay-account/qr，减少一次重定向
 
 const TICKET_COLUMNS = `ticket_hash, poll_token_hash, scan_token_hash, status, user_sub,
   scope, client_hint, ua_hint, created_at, scanned_at, confirmed_at, expires_at`;
