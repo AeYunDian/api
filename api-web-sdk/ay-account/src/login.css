@@ -273,9 +273,11 @@ a:hover {
 }
 
 ::selection {
-    background: color-mix(in srgb,
-            var(--md-sys-color-primary) 24%,
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary) 24%,
+        transparent
+    );
 }
 
 /* ---------- shell / MD3 card ---------- */
@@ -290,8 +292,10 @@ a:hover {
     visibility: hidden;
     transform: translateY(8px) scale(0.99);
     transition:
-        opacity var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized),
-        transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized),
+        opacity var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-emphasized),
+        transform var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-emphasized),
         visibility var(--md-sys-motion-duration-medium) linear;
 }
 
@@ -311,8 +315,10 @@ a:hover {
     padding: 24px 28px 20px;
     overflow: hidden;
     transition:
-        background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-        color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-standard);
 }
 
 /* ---------- MD3 icon button ---------- */
@@ -332,20 +338,26 @@ a:hover {
     background: transparent;
     color: var(--md-sys-color-on-surface-variant);
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .ay-close:hover:not(:disabled) {
-    background: color-mix(in srgb,
-            var(--md-sys-color-on-surface) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
     color: var(--md-sys-color-on-surface);
 }
 
 .ay-close:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
 }
 
 .ay-close svg {
@@ -391,10 +403,14 @@ a:hover {
     overflow: hidden;
     max-block-size: 80px;
     transition:
-        max-block-size var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized),
-        margin-block var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized),
-        opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+        max-block-size var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-emphasized),
+        margin-block var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-emphasized),
+        opacity var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-medium)
+            var(--md-sys-motion-easing-standard);
 }
 
 .tabs__indicator {
@@ -406,7 +422,8 @@ a:hover {
     border-start-start-radius: 3px;
     border-start-end-radius: 3px;
     background: var(--md-sys-color-primary);
-    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized);
+    transition: transform var(--md-sys-motion-duration-medium)
+        var(--md-sys-motion-easing-emphasized);
 }
 
 .tabs[data-active="register"] .tabs__indicator {
@@ -428,14 +445,19 @@ a:hover {
     font-weight: var(--md-sys-typescale-label-large-weight);
     letter-spacing: 0.1px;
     transition:
-        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .tab:hover:not(:disabled) {
-    background: color-mix(in srgb,
-            var(--md-sys-color-on-surface) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
 }
 
 .tab[aria-selected="true"] {
@@ -444,7 +466,8 @@ a:hover {
 
 .tab:focus-visible {
     outline: none;
-    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+    box-shadow: inset 0 0 0 2px
+        color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
 }
 
 .ay-card[data-page="oauthWarning"] .tabs,
@@ -463,7 +486,8 @@ a:hover {
 .stage {
     position: relative;
     overflow: hidden;
-    transition: block-size var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-emphasized);
+    transition: block-size var(--md-sys-motion-duration-medium)
+        var(--md-sys-motion-easing-emphasized);
 }
 
 .page {
@@ -705,9 +729,12 @@ a:hover {
     line-height: var(--md-sys-typescale-body-large-line-height);
     outline: none;
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .field__input::placeholder {
@@ -742,17 +769,20 @@ a:hover {
     overflow: hidden;
     text-overflow: ellipsis;
     transition:
-        inset-block-start var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        font-size var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        inset-block-start var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        font-size var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 /* Float the label when focused or when the field has a value. */
-.field__input:focus+.field__label,
-.field__input:not(:placeholder-shown)+.field__label,
-.field__input.has-value+.field__label,
-.field__input:-webkit-autofill+.field__label,
-.field__input:autofill+.field__label {
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label,
+.field__input.has-value + .field__label,
+.field__input:-webkit-autofill + .field__label,
+.field__input:autofill + .field__label {
     inset-block-start: 8px;
     transform: none;
     font-size: var(--md-sys-typescale-label-medium-size);
@@ -760,11 +790,11 @@ a:hover {
     letter-spacing: 0.4px;
 }
 
-.field__input:focus+.field__label {
+.field__input:focus + .field__label {
     color: var(--md-sys-color-primary);
 }
 
-.field__input:disabled+.field__label {
+.field__input:disabled + .field__label {
     opacity: 0.6;
 }
 
@@ -780,7 +810,7 @@ a:hover {
     display: none !important;
 }
 
-.agreement+.field__error {
+.agreement + .field__error {
     margin-block-start: -10px;
 }
 
@@ -788,12 +818,13 @@ a:hover {
     border-block-end-color: var(--md-sys-color-error);
 }
 
-.field__input.is-invalid+.field__label {
+.field__input.is-invalid + .field__label {
     color: var(--md-sys-color-error);
 }
 
 .field__input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px var(--md-sys-color-surface-container-highest) inset;
+    -webkit-box-shadow: 0 0 0 1000px
+        var(--md-sys-color-surface-container-highest) inset;
     -webkit-text-fill-color: var(--md-sys-color-on-surface);
 }
 
@@ -822,10 +853,14 @@ a:hover {
     font-weight: var(--md-sys-typescale-label-large-weight);
     letter-spacing: 0.1px;
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        opacity var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .btn--primary {
@@ -837,27 +872,44 @@ a:hover {
 /* MD3 hover / pressed state layers, not a different fill color. */
 .btn--primary:hover:not(:disabled) {
     background-color: var(--md-sys-color-primary);
-    background-image: linear-gradient(color-mix(in srgb,
-                var(--md-sys-color-on-primary) var(--md-sys-state-hover-state-layer-opacity),
-                transparent),
-            color-mix(in srgb,
-                var(--md-sys-color-on-primary) var(--md-sys-state-hover-state-layer-opacity),
-                transparent));
+    background-image: linear-gradient(
+        color-mix(
+            in srgb,
+            var(--md-sys-color-on-primary)
+                var(--md-sys-state-hover-state-layer-opacity),
+            transparent
+        ),
+        color-mix(
+            in srgb,
+            var(--md-sys-color-on-primary)
+                var(--md-sys-state-hover-state-layer-opacity),
+            transparent
+        )
+    );
     box-shadow: var(--md-sys-elevation-level1);
 }
 
 .btn--primary:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent);
 }
 
 .btn--primary:active:not(:disabled) {
-    background-image: linear-gradient(color-mix(in srgb,
-                var(--md-sys-color-on-primary) var(--md-sys-state-pressed-state-layer-opacity),
-                transparent),
-            color-mix(in srgb,
-                var(--md-sys-color-on-primary) var(--md-sys-state-pressed-state-layer-opacity),
-                transparent));
+    background-image: linear-gradient(
+        color-mix(
+            in srgb,
+            var(--md-sys-color-on-primary)
+                var(--md-sys-state-pressed-state-layer-opacity),
+            transparent
+        ),
+        color-mix(
+            in srgb,
+            var(--md-sys-color-on-primary)
+                var(--md-sys-state-pressed-state-layer-opacity),
+            transparent
+        )
+    );
     box-shadow: none;
 }
 
@@ -874,14 +926,18 @@ a:hover {
 }
 
 .btn--ghost:hover:not(:disabled) {
-    background: color-mix(in srgb,
-            var(--md-sys-color-primary) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
 }
 
 .btn--ghost:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 }
 
 .btn--text {
@@ -900,7 +956,8 @@ a:hover {
 
 .btn--text:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 }
 
 .btn:disabled {
@@ -910,7 +967,8 @@ a:hover {
 .spinner {
     inline-size: 16px;
     block-size: 16px;
-    border: 2px solid color-mix(in srgb, var(--md-sys-color-on-primary) 35%, transparent);
+    border: 2px solid
+        color-mix(in srgb, var(--md-sys-color-on-primary) 35%, transparent);
     border-block-start-color: var(--md-sys-color-on-primary);
     border-radius: var(--md-sys-shape-corner-full);
     animation: ay-spin 0.8s linear infinite;
@@ -982,21 +1040,28 @@ a:hover {
     font-weight: var(--md-sys-typescale-label-medium-weight);
     white-space: nowrap;
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        opacity var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .code-btn:hover:not(:disabled) {
-    background: color-mix(in srgb,
-            var(--md-sys-color-primary) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
     border-color: var(--md-sys-color-primary);
 }
 
 .code-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 }
 
 .code-btn:disabled {
@@ -1029,8 +1094,10 @@ a:hover {
     border-radius: 2px;
     background: transparent;
     transition:
-        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        border-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .agreement__box svg {
@@ -1074,6 +1141,21 @@ a:hover {
     text-decoration: underline;
 }
 
+/* ------------ QRCode Login */
+#qrEntry {
+    text-decoration: none;
+    border: none !important;
+}
+
+#qrEntry:hover {
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
+}
+
 /* ---------- third-party expand ---------- */
 
 .oauth-expand {
@@ -1090,20 +1172,26 @@ a:hover {
     font-size: var(--md-sys-typescale-label-large-size);
     font-weight: var(--md-sys-typescale-label-large-weight);
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .oauth-expand:hover {
-    background: color-mix(in srgb,
-            var(--md-sys-color-primary) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
     border-color: var(--md-sys-color-primary);
 }
 
 .oauth-expand:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 }
 
 .oauth-expand svg {
@@ -1203,9 +1291,12 @@ a:hover {
 }
 
 .verify-mailto:hover {
-    background: color-mix(in srgb,
-            var(--md-sys-color-primary) var(--md-sys-state-hover-state-layer-opacity),
-            transparent);
+    background: color-mix(
+        in srgb,
+        var(--md-sys-color-primary)
+            var(--md-sys-state-hover-state-layer-opacity),
+        transparent
+    );
     text-decoration: none;
 }
 
@@ -1241,7 +1332,6 @@ a:hover {
 }
 
 /* ---------- third-party page ---------- */
-
 
 .oauth-page {
     padding-block: 8px 6px;
@@ -1286,8 +1376,10 @@ a:hover {
     color: var(--md-sys-color-on-surface);
     text-align: start;
     transition:
-        background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+        background-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short)
+            var(--md-sys-motion-easing-standard);
 }
 
 .provider:hover {
@@ -1297,7 +1389,8 @@ a:hover {
 
 .provider:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 }
 
 .provider__logo {
@@ -1591,10 +1684,15 @@ html[data-fill="true"] .ay-card {
 }
 
 .qr-figure img {
-    display: block;
+    display: none;
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;
+}
+
+/* 不然加载时img会显示一个破损图标  */
+.qr-figure img[src] {
+    display: block;
 }
 
 .qr-mask {
@@ -1628,6 +1726,15 @@ html[data-fill="true"] .ay-card {
     font-weight: 600;
 }
 
+/* 已过期：盖一层红字提示，不显示图标 */
+.qr-mask[data-kind="expired"] .qr-mask__check {
+    display: none;
+}
+
+.qr-mask[data-kind="expired"] .qr-mask__text {
+    color: #ba1a1a;
+}
+
 .qr-status {
     margin: 0;
     color: var(--md-sys-color-on-surface-variant);
@@ -1652,13 +1759,6 @@ html[data-fill="true"] .ay-card {
     line-height: var(--md-sys-typescale-body-small-line-height);
 }
 
-.qr-hint {
-    margin: 0;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: var(--md-sys-typescale-body-small-size);
-    line-height: var(--md-sys-typescale-body-small-line-height);
-}
-
 #qrRefresh {
     inline-size: 100%;
     margin-block-start: 4px;
@@ -1671,7 +1771,6 @@ html[data-fill="true"] .ay-card {
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {

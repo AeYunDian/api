@@ -28,11 +28,11 @@ export const enUS = {
     "terms.link": "https://go.undz.cn/terms/en-us",
     "error.1000": "Invalid email format",
     "error.1001":
-        "Password must be between 4 and 20 characters and contain only a-z A-Z 0-9 -_=+@#$%",
+        "Password must be between 6 and 32 characters and contain only a-z A-Z 0-9 -_=+@#$%",
     "error.1002": "Username or email already exists",
     "error.1003": "Invalid credentials",
     "error.1005":
-        "New password must be between 4 and 20 characters and contain only a-z A-Z 0-9 -_=+@#$%",
+        "New password must be between 6 and 32 characters and contain only a-z A-Z 0-9 -_=+@#$%",
     "error.1006": "Old password is incorrect",
     "error.1007": "Missing required fields",
     "error.1008": "Username must be between 4 and 20 characters",
@@ -73,7 +73,8 @@ export const enUS = {
     "error.1047": "Please complete email verification first.",
     "error.modal_already_open":
         "Login modal is already open, please do not repeat",
-    "error.modal_open_timeout": "Login modal open timeout, please check your network or browser settings",
+    "error.modal_open_timeout":
+        "Login modal open timeout, please check your network or browser settings",
     "error.aytoast_not_found":
         "The AyToast component failed to load, please reload.",
     "common.network_error":
@@ -161,21 +162,22 @@ export const enUS = {
     "reg.emailCode": "Verification Code",
     "common.send_email_code_success": "Verification code sent successfully",
     "common.send_email_code_failure": "Failed to send verification code",
-    "common.reg_email_code_length": "Verification code length is invalid",
+    "common.reg_email_code_length": "Verification code must be 6 digits",
     // ---- QR login（separate from oauth.*）----
     "qr.entry": "Sign in with QR code",
-    "qr.subtitle": "Scan with your phone to sign in",
     "qr.waiting": "Waiting for scan…",
     "qr.scanned": "Scanned. Confirm on your phone.",
     "qr.expired": "QR code expired",
+    "qr.expiredShort": "Expired",
     "qr.canceled": "Sign-in canceled",
     "qr.refresh": "Refresh QR code",
     "qr.back": "Back to password sign-in",
     "qr.alreadyScanned": "This QR code was scanned by another device",
-    "qr.hint": "Open your phone scan the code",
+    "qr.hint": "Scan the QR code with your phone",
     "qr.countdown": "Expires in {n}s",
     "qr.confirm.title": "Confirm sign-in",
-    "qr.confirm.desc": "Confirm the details below. This device will stay signed in.",
+    "qr.confirm.desc":
+        "Confirm the details below. This device will stay signed in.",
     "qr.confirm.site": "{site} requests sign-in",
     "qr.confirm.device": "Device: {ua}",
     "qr.scope.title": "What kind of device is this?",
@@ -184,7 +186,7 @@ export const enUS = {
     "qr.confirm.ok": "Confirm",
     "qr.confirm.cancel": "Cancel",
     "qr.confirm.done": "Confirmed. Go back to your computer.",
-    "qr.login.first": "Sign in to AyAccount first, then confirm",
+    "qr.login.first": "Sign in to AyAccount first",
     "error.1073": "QR code is invalid, please refresh",
     "error.1074": "QR code expired, please refresh",
     "error.1075": "This QR code was scanned by another device",

@@ -65,6 +65,7 @@ export const dom = {
     qrEntry: document.querySelector("#qrEntry"),
     qrImage: document.querySelector("#qrImage"),
     qrMask: document.querySelector("#qrMask"),
+    qrMaskText: document.querySelector("#qrMaskText"),
     qrStatus: document.querySelector("#qrStatus"),
     qrCountdown: document.querySelector("#qrCountdown"),
     qrRefresh: document.querySelector("#qrRefresh"),

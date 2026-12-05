@@ -1,102 +1,157 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="auto">
+<html lang="zh-CN">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <meta name="robots" content="noindex" />
     <meta name="referrer" content="no-referrer" />
-    <title>AyAccount QrLogin</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>确认登录 - AyAccount</title>
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="./qr.css?v=__AY_VERSION__" />
+    <link rel="stylesheet" type="text/css" href="./header-title.css" />
+    <link rel="stylesheet" type="text/css" href="./qr.css?v=__AY_VERSION__" />
+    <script defer src="./header-title.js"></script>
 </head>
 
 <body data-state="loading">
-    <main class="qr-card" id="card">
-        <header class="qr-brand">
-            <span class="qr-brand__logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-                </svg>
-            </span>
-            <span class="qr-brand__name">AyAccount</span>
-        </header>
+    <div class="card">
+        <div class="progress" role="progressbar" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
 
-        <section class="qr-state" id="state-loading">
-            <div class="qr-spinner" aria-hidden="true"></div>
-            <p class="qr-text" data-text="loading">正在读取二维码…</p>
-        </section>
+        <div class="card-header">
+            <span class="card-header-title">A</span>
+            <span class="card-header-title">y</span>
+            <span class="card-header-title">A</span>
+            <span class="card-header-title">c</span>
+            <span class="card-header-title">c</span>
+            <span class="card-header-title">o</span>
+            <span class="card-header-title">u</span>
+            <span class="card-header-title">n</span>
+            <span class="card-header-title">t</span>
+        </div>
 
-        <section class="qr-state" id="state-confirm">
-            <h1 class="qr-title" data-text="confirmTitle">确认登录</h1>
-            <p class="qr-text" data-text="confirmDesc">
-                请确认下方信息，登录后这台设备将保持登录状态
-            </p>
+        <div class="pagination-view">
+            <!-- 加载中 -->
+            <div class="step step-loading">
+                <div class="pageTitle" data-text="loadingTitle">登录</div>
+                <p class="pageDescription" data-text="loading" role="status">
+                    正在读取二维码…
+                </p>
+            </div>
 
-            <div class="qr-user">
-                <img class="qr-avatar" id="userAvatar" alt="" />
-                <div class="qr-user__meta">
-                    <strong id="userName"></strong>
-                    <span class="qr-site" id="siteHint"></span>
+            <!-- 确认登录 -->
+            <div class="step step-confirm">
+                <div class="pageTitle" data-text="confirmTitle">
+                    确认登录
+                </div>
+                <p class="pageDescription">
+                    <span data-text="siteBefore"></span><strong id="siteHint"></strong><span
+                        data-text="siteAfter"></span>
+                </p>
+
+                <ul class="info-list">
+                    <li>
+                        <img class="info-avatar" id="userAvatar" alt="" />
+                        <span class="info-meta">
+                            <span class="info-name" id="userName"></span>
+                            <span class="info-label" data-text="currentAccount">当前账号</span>
+                        </span>
+                    </li>
+                </ul>
+
+                <p class="section-title" id="scopeTitle" data-text="scopeTitle">
+                    这台设备是？
+                </p>
+                <div class="choice-list" role="radiogroup" aria-labelledby="scopeTitle">
+                    <label class="choice">
+                        <input type="radio" name="scope" value="trusted" checked />
+                        <span class="choice-text">
+                            <span class="choice-title" data-text="scopeTrustedTitle">私人设备</span>
+                            <span class="choice-desc" data-text="scopeTrustedDesc">保持登录 30 天</span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="scope" value="public" />
+                        <span class="choice-text">
+                            <span class="choice-title" data-text="scopePublicTitle">公共设备</span>
+                            <span class="choice-desc" data-text="scopePublicDesc">15 天后需重新验证</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div id="confirmError" class="error-msg" hidden></div>
+
+                <div class="actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" data-text="cancelBtn">
+                        取消
+                    </button>
+                    <button type="button" id="confirmBtn" class="btn btn-primary" data-text="confirmBtn">
+                        确认登录
+                    </button>
                 </div>
             </div>
 
-            <fieldset class="qr-scope">
-                <legend data-text="scopeTitle">这台设备是？</legend>
-                <label class="qr-option">
-                    <input type="radio" name="scope" value="trusted" checked />
-                    <span data-text="scopeTrusted">私人设备</span>
-                </label>
-                <label class="qr-option">
-                    <input type="radio" name="scope" value="public" />
-                    <span data-text="scopePublic">公共设备（15 天后需重新验证）</span>
-                </label>
-            </fieldset>
+            <!-- 未登录 -->
+            <div class="step step-needLogin">
+                <div class="pageTitle" data-text="needLoginTitle">
+                    请先登录
+                </div>
+                <p class="pageDescription" data-text="needLogin">
+                    请先登录 AyAccount
+                </p>
+                <div class="actions">
+                    <button type="button" id="loginBtn" class="btn btn-primary" data-text="loginBtn">
+                        登录 AyAccount
+                    </button>
+                </div>
+            </div>
 
-            <p class="qr-error" id="confirmError" hidden></p>
+            <!-- 已确认 -->
+            <div class="step step-done">
+                <div class="pageTitle" data-text="doneTitle">已确认</div>
+                <p class="pageDescription" data-text="done">
+                    请回到电脑继续；可以关闭此页面。
+                </p>
+            </div>
 
-            <button type="button" class="qr-btn qr-btn--primary" id="confirmBtn" data-text="confirmBtn">
-                确认登录
-            </button>
-            <button type="button" class="qr-btn" id="cancelBtn" data-text="cancelBtn">
-                取消
-            </button>
-        </section>
+            <!-- 已取消 -->
+            <div class="step step-canceled">
+                <div class="pageTitle" data-text="canceledTitle">
+                    已取消
+                </div>
+                <p class="pageDescription" data-text="canceled">
+                    可以关闭此页面，或在电脑上重新扫码。
+                </p>
+            </div>
 
-        <section class="qr-state" id="state-needLogin">
-            <p class="qr-text" data-text="needLogin">
-                请先登录 AyAccount
-            </p>
-            <button type="button" class="qr-btn qr-btn--primary" id="loginBtn" data-text="loginBtn">
-                登录 AyAccount
-            </button>
-        </section>
+            <!-- 已被其他设备扫描 -->
+            <div class="step step-already">
+                <div class="pageTitle" data-text="alreadyTitle">
+                    该二维码已被其他设备扫描
+                </div>
+                <p class="pageDescription" data-text="already">
+                    请在电脑上刷新二维码后重试。
+                </p>
+            </div>
 
-        <section class="qr-state" id="state-done">
-            <div class="qr-badge qr-badge--ok" aria-hidden="true">✓</div>
-            <p class="qr-text" data-text="done">已确认，请回到电脑继续</p>
-        </section>
-
-        <section class="qr-state" id="state-canceled">
-            <div class="qr-badge" aria-hidden="true">×</div>
-            <p class="qr-text" data-text="canceled">已取消</p>
-        </section>
-
-        <section class="qr-state" id="state-already">
-            <div class="qr-badge" aria-hidden="true">!</div>
-            <p class="qr-text" data-text="already">
-                该二维码已被其他设备扫描
-            </p>
-        </section>
-
-        <section class="qr-state" id="state-invalid">
-            <div class="qr-badge" aria-hidden="true">!</div>
-            <p class="qr-text" data-text="invalid">
-                二维码已失效，请在电脑上刷新
-            </p>
-        </section>
-    </main>
+            <!-- 已失效 -->
+            <div class="step step-invalid">
+                <div class="pageTitle" data-text="invalidTitle">
+                    二维码已失效
+                </div>
+                <p class="pageDescription" data-text="invalid">
+                    请在电脑上刷新二维码。
+                </p>
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         try {

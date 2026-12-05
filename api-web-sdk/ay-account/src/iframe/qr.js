@@ -32,7 +32,30 @@ export function setQrStatus(kind, message) {
         dom.qrStatus.textContent =
             message || t(STATUS_KEY[kind] || "qr.waiting");
     }
-    if (dom.qrMask) dom.qrMask.hidden = kind !== "scanned";
+
+    // 二维码遮罩：已扫码（绿勾 + 文案）/ 已过期（红字、无图标）
+    if (dom.qrMask) {
+        const showMask = kind === "scanned" || kind === "expired";
+        dom.qrMask.hidden = !showMask;
+        if (showMask) {
+            dom.qrMask.dataset.kind = kind;
+            if (dom.qrMaskText) {
+                dom.qrMaskText.textContent = t(
+                    kind === "expired" ? "qr.expired" : "qr.scanned",
+                );
+            }
+        }
+    }
+
+    // 倒计时文案：过期后固定「已失效」；其余非等待态清空（颜色不动）
+    if (dom.qrCountdown) {
+        if (kind === "expired") {
+            stopCountdown();
+            dom.qrCountdown.textContent = t("qr.expiredShort");
+        } else if (kind !== "waiting" && kind !== "scanned") {
+            dom.qrCountdown.textContent = "";
+        }
+    }
 }
 
 function stopPolling() {
@@ -63,19 +86,24 @@ function resetQr() {
 
 function startCountdown(expiresAt) {
     stopCountdown();
+    let dead = false;
     const tick = () => {
         const left = Math.max(0, Math.ceil(expiresAt - Date.now() / 1000));
-        if (dom.qrCountdown) {
-            dom.qrCountdown.textContent = left
-                ? t("qr.countdown").replace("{n}", String(left))
-                : "";
-        }
         if (!left) {
+            dead = true;
             stopQr();
             setQrStatus("expired");
+            return;
+        }
+        if (dom.qrCountdown) {
+            dom.qrCountdown.textContent = t("qr.countdown").replace(
+                "{n}",
+                String(left),
+            );
         }
     };
     tick();
+    if (dead) return; // 首次 tick 就已过期：别再挂 interval
     state.qrCountdownTimer = setInterval(tick, 1000);
 }
 
@@ -192,7 +220,9 @@ export function enterQr() {
 export function leaveQr() {
     closeQr();
     const target =
-        state.lockedPage && state.lockedPage !== "qr" ? state.lockedPage : "login";
+        state.lockedPage && state.lockedPage !== "qr"
+            ? state.lockedPage
+            : "login";
     navigate(target, "down");
 }
 

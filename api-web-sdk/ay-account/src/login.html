@@ -247,16 +247,6 @@
                                 <span data-i18n="btn.login">登录</span>
                             </button>
 
-                            <!-- 扫码登录入口：独立的登录方式，与下面的第三方登录无关 -->
-                            <button
-                                type="button"
-                                class="btn btn--text"
-                                id="qrEntry"
-                                data-i18n="qr.entry"
-                            >
-                                扫码登录
-                            </button>
-
                             <button
                                 type="button"
                                 class="oauth-expand"
@@ -277,6 +267,16 @@
                                 <span data-i18n="oauth.expand"
                                     >展开第三方登录</span
                                 >
+                            </button>
+
+                            <!-- 扫码登录入口：独立的登录方式，与第三方登录无关 -->
+                            <button
+                                type="button"
+                                class="btn btn--ghost"
+                                id="qrEntry"
+                                data-i18n="qr.entry"
+                            >
+                                扫码登录
                             </button>
                         </form>
                     </section>
@@ -489,10 +489,6 @@
                         aria-label="扫码登录"
                     >
                         <div class="qr-page">
-                            <p class="page-subtitle" data-i18n="qr.subtitle">
-                                用手机扫码登录
-                            </p>
-
                             <div class="qr-figure">
                                 <img id="qrImage" alt="" />
                                 <div class="qr-mask" id="qrMask" hidden>
@@ -518,9 +514,7 @@
                                             stroke-linejoin="round"
                                         />
                                     </svg>
-                                    <span
-                                        class="qr-mask__text"
-                                        data-i18n="qr.scanned"
+                                    <span class="qr-mask__text" id="qrMaskText"
                                         >已扫码，请在手机上确认登录</span
                                     >
                                 </div>
@@ -533,10 +527,10 @@
                             >
                                 等待扫码…
                             </p>
-                            <p class="md-hint qr-countdown" id="qrCountdown"></p>
-                            <p class="qr-hint" data-i18n="qr.hint">
-                                打开手机相机扫描二维码
-                            </p>
+                            <p
+                                class="md-hint qr-countdown"
+                                id="qrCountdown"
+                            ></p>
 
                             <button
                                 type="button"

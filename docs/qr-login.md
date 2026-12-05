@@ -611,7 +611,6 @@ async qrStart(options = {}) {
 ```html
 <section class="page" id="page-qr" data-page="qr" role="region" aria-label="扫码登录">
   <div class="qr-page">
-    <p class="page-subtitle" data-i18n="qr.subtitle">用手机扫码登录</p>
 
     <div class="qr-figure">
       <img id="qrImage" alt="登录二维码" />
@@ -860,7 +859,6 @@ namespace_id = "1004"
 
 ```
 qr.entry            扫码登录
-qr.subtitle         用手机扫码登录
 qr.waiting          等待扫码…
 qr.scanned          已扫码，请在手机上确认登录
 qr.expired          二维码已过期
