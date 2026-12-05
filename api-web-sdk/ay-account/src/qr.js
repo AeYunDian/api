@@ -274,16 +274,22 @@ async function submit(action) {
                 checked && checked.value === "public" ? "public" : "trusted";
         }
         const res = await post(API_QR.CONFIRM, payload);
+
+        // 只认服务端明确的终态：canceled / confirmed。
+        // 其它情况（例如历史上的 kind 映射错误导致 status=canceled）一律按失败处理，
+        // 不再“非 canceled 即成功”，避免把没成功的操作显示成已确认。
+        const canceled = action === "cancel" || res?.status === "canceled";
+        const confirmed = res?.ok === true && res.status === "confirmed";
+        if (!canceled && !confirmed) {
+            throw new Error(t("requestFailed"));
+        }
+
         try {
             sessionStorage.removeItem(scanStorageKey(ticket));
         } catch {
             /* 隐私模式下 sessionStorage 可能不可用 */
         }
-        if (action === "cancel" || res.status === "canceled") {
-            changePage("canceled");
-        } else {
-            changePage("done");
-        }
+        changePage(canceled ? "canceled" : "done");
     } catch (err) {
         if (action === "cancel") {
             changePage("canceled");

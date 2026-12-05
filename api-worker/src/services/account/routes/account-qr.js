@@ -266,7 +266,10 @@ export async function handleQrRoutes({ request, env, path, method, cors }) {
     if (res.kind === "scanned") {
       return qrError(cors, ERROR_CODES.QR_ALREADY_SCANNED, 409);
     }
-    if (res.kind === "confirmed") {
+    // 注意：confirmQrTicket 成功时返回 kind: "ok"（新建 confirmed）；
+    // kind: "confirmed" 表示票本来就已经 confirmed。两者都要按成功响应，
+    // 否则会掉进下面的“取消”兜底，出现“接口返回 canceled、电脑却已登录”。
+    if (res.kind === "ok" || res.kind === "confirmed") {
       return jsonResponse(
         {
           action: "qr",
@@ -279,17 +282,22 @@ export async function handleQrRoutes({ request, env, path, method, cors }) {
         cors,
       );
     }
-    // canceled
-    return jsonResponse(
-      {
-        action: "qr",
-        ok: true,
-        status: "canceled",
-        clientHint: res.row && res.row.client_hint,
-      },
-      200,
-      cors,
-    );
+
+    if (res.kind === "canceled") {
+      return jsonResponse(
+        {
+          action: "qr",
+          ok: true,
+          status: "canceled",
+          clientHint: res.row && res.row.client_hint,
+        },
+        200,
+        cors,
+      );
+    }
+
+    // 未知 kind 绝不能当“取消”返回：宁可报错，也不要静默把成功标成取消
+    return qrError(cors, ERROR_CODES.QR_TICKET_INVALID, 400);
   }
 
   // ---------- cancel（桌面） ----------

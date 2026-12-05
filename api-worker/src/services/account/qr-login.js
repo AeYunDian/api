@@ -180,7 +180,8 @@ export async function scanQrTicket(db, ticket, scanToken) {
   const now = nowSeconds();
   if (row.expires_at <= now) return { kind: "expired" };
   if (row.status === "canceled") return { kind: "canceled" };
-  if (row.status === "confirmed") return { kind: "confirmed" };
+  // 带上 row：路由读取 client_hint / scope 时不会拿到 undefined（缺了会 500）
+  if (row.status === "confirmed") return { kind: "confirmed", row };
 
   const provided = scanToken ? await sha256Hex(scanToken) : "";
   if (row.scan_token_hash) {
@@ -238,7 +239,8 @@ export async function confirmQrTicket(
   const now = nowSeconds();
   if (row.expires_at <= now) return { kind: "expired" };
   if (row.status === "canceled") return { kind: "canceled" };
-  if (row.status === "confirmed") return { kind: "confirmed" };
+  // 带上 row：路由读取 client_hint / scope 时不会拿到 undefined（缺了会 500）
+  if (row.status === "confirmed") return { kind: "confirmed", row };
 
   const scanHash = scanToken ? await sha256Hex(scanToken) : "";
   if (!row.scan_token_hash || scanHash !== row.scan_token_hash) {
@@ -325,7 +327,8 @@ export async function cancelQrTicket(db, ticket, pollToken) {
   const now = nowSeconds();
   if (row.expires_at <= now) return { kind: "expired" };
   if (row.status === "canceled") return { kind: "canceled" };
-  if (row.status === "confirmed") return { kind: "confirmed" };
+  // 带上 row：路由读取 client_hint / scope 时不会拿到 undefined（缺了会 500）
+  if (row.status === "confirmed") return { kind: "confirmed", row };
 
   const res = await db
     .prepare(
