@@ -213,7 +213,7 @@ const BUILTIN_TRANSLATIONS = {
     "error.1035": "弹窗被拦截，请允许弹窗跳转",
     "error.1036": "登入失败",
     "error.1037": "未知错误",
-    "error.1038": "登陆视窗已关闭",
+    "error.1038": "登录视窗已关闭",
     "error.1039": "登录超时，请重试",
     "common.send_email_code_success": "发送验证码成功",
     "common.send_email_code_failure": "发送验证码失败",
@@ -789,7 +789,7 @@ class AyAccount {
           JSON.stringify({ action: "changeLanguage" }),
           "*",
         );
-      } catch {}
+      } catch { }
     }
   }
   // 在 AyAccount 类中添加
@@ -913,7 +913,7 @@ class AyAccount {
     if (!AyShowResult || !AyCloseToast) {
       throw new Error(
         this._t("error.aytoast_not_found") ||
-          "找不到AyWebToast组件，请重新加载",
+        "找不到AyWebToast组件，请重新加载",
       );
     }
 

@@ -1,0 +1,1 @@
+export const MODAL_LOADING_TIMEOUT = 10 * 1000; // 10 seconds

@@ -92,7 +92,7 @@ export class AyToast {
         this.errorIcon = root.querySelector(".ay-icon__image--error");
     }
 
-    show(message, type = "info", timeout = 1400) {
+    show(message, type = "info", timeout = 1600) {
         this.ensure();
         if (!this.root || !this.text) return;
         this.text.textContent = message == null ? "" : String(message);

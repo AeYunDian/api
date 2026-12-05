@@ -71,6 +71,7 @@ export const zhHK = {
     "error.1047": "請先完成郵箱驗證",
     "error.modal_already_open": "登錄視窗已打開，請勿重複操作",
     "error.aytoast_not_found": "AyToast 組件未成功加載，請你重載",
+    "error.modal_open_timeout": "登錄視窗打開超時，請檢查網絡或瀏覽器設置",
     "common.network_error": "網絡請求失敗，請檢查網絡",
     "common.unknown_error": "未知錯誤，請稍後重試",
     "common.complete_verification": "麻煩完成驗證",

@@ -109,7 +109,7 @@
 api-vue\public\lib\ay-account 也需要修改使其支持新增的应用，只改这一个新的SDK，旧的不管。
 
 同时login.html新增：新开一个page，在点击快捷登录时，如果这个方式不能快捷注册账户，比如接口不返回Email时，通过next动画切入新的页面，
-说明这个方式不支持快捷注册账户，要继续吗，点是，back动画登陆页，然后window.open，点否，back动画返回登录页。
+说明这个方式不支持快捷注册账户，要继续吗，点是，back动画登录页，然后window.open，点否，back动画返回登录页。
 
 前端账户页api-vue\src\account\views\account\LinkAccount.vue也要改一下
 

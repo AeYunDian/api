@@ -73,6 +73,7 @@ export const enUS = {
     "error.1047": "Please complete email verification first.",
     "error.modal_already_open":
         "Login modal is already open, please do not repeat",
+    "error.modal_open_timeout": "Login modal open timeout, please check your network or browser settings",
     "error.aytoast_not_found":
         "The AyToast component failed to load, please reload.",
     "common.network_error":

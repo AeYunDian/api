@@ -52,6 +52,7 @@ export function readQuery() {
 }
 
 export function init() {
+    // return;
     readQuery();
     bindEvents();
     installRipple();
@@ -63,7 +64,7 @@ export function init() {
     postToParent({ action: "isReady" });
     scheduleHeight();
     if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(scheduleHeight).catch(() => {});
+        document.fonts.ready.then(scheduleHeight).catch(() => { });
     }
     if (window.ResizeObserver) {
         const observer = new ResizeObserver(scheduleHeight);

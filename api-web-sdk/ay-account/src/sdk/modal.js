@@ -3,6 +3,8 @@ import { URLPATH, API_BASE, MODAL_ORIGIN } from "./urls.js";
 import { VERSION } from "../shared/config/version.js";
 import { PRODUCE } from "./produce.js";
 import { OAUTH_PROVIDER_ENABLED } from "../shared/config/oauth.js";
+import { MODAL_LOADING_TIMEOUT } from "./config.js";
+import { AyToast } from "./toast.js";
 import {
     normalizeTheme,
     normalizeEnterAnimation,
@@ -16,6 +18,7 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
         );
     }
 
+    const toast = new AyToast();
     const opts = { ...DEFAULT_WINDOW_CONFIG, ...(config || {}) };
     const theme = normalizeTheme(opts.theme || sdk.theme);
     const openLang = opts.lang || sdk.lang;
@@ -34,14 +37,22 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
         opts.enter !== undefined
             ? opts.enter
             : opts.enterAnimation !== undefined
-              ? opts.enterAnimation
-              : opts.animation,
+                ? opts.enterAnimation
+                : opts.animation,
         isMobileUI,
     );
     sdk.theme = theme;
     sdk.lang = openLang;
 
     return new Promise((resolve, reject) => {
+        const timeoutId = setTimeout(() => {
+            sdk._closeModal();
+            toast.show(sdk._t("error.modal_open_timeout") || "Timeout", {
+                type: "error",
+                duration: 3000,
+            });
+            reject(new Error(sdk._t("error.modal_open_timeout") || "Timeout"));
+        }, MODAL_LOADING_TIMEOUT);
         const target =
             typeof opts.container === "string"
                 ? document.querySelector(opts.container)
@@ -175,6 +186,7 @@ export function openModal(sdk, mode, config = DEFAULT_WINDOW_CONFIG) {
 
             switch (data.action) {
                 case "isReady":
+                    timeoutId && clearTimeout(timeoutId);
                     sdk._hideLoadingToast();
                     sdk._postToIframe({
                         action: "updateTranslations",
