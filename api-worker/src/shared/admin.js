@@ -416,8 +416,8 @@ function loginPage(error = "") {
 function adminPage(keyInfo) {
   const dateHint = keyInfo
     ? `今日派生：${escapeHtml(keyInfo.primary)} + hash(${escapeHtml(
-        keyInfo.secondary,
-      )}) → 密钥后 8 位 ${escapeHtml(keyInfo.hash8)}`
+      keyInfo.secondary,
+    )}) → 密钥后 8 位 ${escapeHtml(keyInfo.hash8)}`
     : "";
   return `<!doctype html>
 <html lang="zh-CN">
@@ -1121,6 +1121,10 @@ async function handleFetch(request, env) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/throw-error") {
+      throw new Error("测试异常");
+    }
     try {
       return await handleFetch(request, env);
     } catch (err) {

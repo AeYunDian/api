@@ -24,6 +24,9 @@
  * 列表项 list item        56dp 高，16dp 水平内边距
  * 字体 Roboto             display/headline/title/body/label 五档，14sp 正文
  * ========================================================================== */
+* {
+  font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", "Roboto", "Ebrima", "Nirmala UI", "Gadugi", "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", "Tunga", "Lao UI", "Raavi", "Iskoola Pota", "Latha", "Leelawadee", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", sans-serif, "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+}
 
 /* ---------- 1. 设计令牌（Design Tokens） ---------- */
 
@@ -93,11 +96,9 @@
   /* MD3 outline-variant：比 outline 更淡，用于分隔线/网格线。
    * 老代码大量写了 `var(--color-outline-variant, rgba(0,0,0,.06))`，
    * 暗色下那个黑色 fallback 会失效，这里补上真正的角色色。 */
-  --color-outline-variant: color-mix(
-    in srgb,
-    var(--color-outline) 45%,
-    transparent
-  );
+  --color-outline-variant: color-mix(in srgb,
+      var(--color-outline) 45%,
+      transparent);
 
   /* Chrome（顶栏 + 导航抽屉）共用一种底色，视觉上连成一体；
    * 内容区用 --md-panel-bg 单独铺一层，靠上方两个圆角与 chrome 分开。 */
@@ -236,10 +237,8 @@ html:root:root {
   /* --- 卡片：MD3 elevated card（12dp 圆角 / 低饱和表面 / level 1 海拔） --- */
   --card-border-radius: var(--md-shape-md);
   --card-background: var(--color-surface-container-low, var(--color-body));
-  --card-surface-low-background: var(
-    --color-surface-container-low,
-    var(--color-body)
-  );
+  --card-surface-low-background: var(--color-surface-container-low,
+      var(--color-body));
   --card-title-color: var(--color-text);
   --card-title-font-size: 16px;
   --card-title-padding: 0 var(--md-space-4);
@@ -295,9 +294,7 @@ html:root:root {
   --button-default-icon-color: var(--color-on-surface-variant);
 
   /* --- 输入框：MD3 filled text field --- */
-  --field-decorator-filled-background-color: var(
-    --color-surface-container-highest
-  );
+  --field-decorator-filled-background-color: var(--color-surface-container-highest);
   --field-decorator-filled-border-radius: var(--md-shape-xs);
   --field-decorator-line-border-radius: var(--md-shape-xs);
   --field-decorator-text-color: var(--color-text);
@@ -599,6 +596,7 @@ pre {
 
 /* 尊重系统「减少动态效果」 */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -909,6 +907,7 @@ html .var-avatar:has(> img) {
  * 所以打印时把这些容器的高度/overflow 全部还原成自然流。
  */
 @media print {
+
   html,
   body {
     height: auto !important;
@@ -943,7 +942,7 @@ html .var-avatar:has(> img) {
  * 弹出层被 teleport 到 body，scoped 样式够不到它，所以这些规则放在全局层。
  * 注意 var-menu 是 inheritAttrs: false，外部 class 会丢，只能从父级选择器命中。
  */
-.md-nav-drawer > .var-menu {
+.md-nav-drawer>.var-menu {
   display: block;
   width: 100%;
 }

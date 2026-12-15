@@ -15,15 +15,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family:
-        "Segoe UI", "Helvetica Neue", "Lucida Grande", "Roboto", "Ebrima",
-        "Nirmala UI", "Gadugi", "Segoe Xbox Symbol", "Segoe UI Symbol",
-        "Meiryo UI", "Khmer UI", "Tunga", "Lao UI", "Raavi", "Iskoola Pota",
-        "Latha", "Leelawadee", "Microsoft YaHei UI", "Microsoft JhengHei UI",
-        "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya",
-        "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le",
-        "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text",
-        "Cambria Math";
+    font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", "Roboto", "Ebrima", "Nirmala UI", "Gadugi", "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", "Tunga", "Lao UI", "Raavi", "Iskoola Pota", "Latha", "Leelawadee", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", sans-serif, "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+
 }
 
 p {
@@ -60,7 +53,7 @@ body {
     overflow: hidden;
 }
 
-.progress > div {
+.progress>div {
     position: absolute;
     width: 5px;
     height: 5px;
@@ -70,23 +63,28 @@ body {
     animation: progressDot 2s infinite;
 }
 
-.progress > div:nth-child(1) {
+.progress>div:nth-child(1) {
     animation-delay: 0.05s;
 }
-.progress > div:nth-child(2) {
+
+.progress>div:nth-child(2) {
     animation-delay: 0.2s;
 }
-.progress > div:nth-child(3) {
+
+.progress>div:nth-child(3) {
     animation-delay: 0.35s;
 }
-.progress > div:nth-child(4) {
+
+.progress>div:nth-child(4) {
     animation-delay: 0.5s;
 }
-.progress > div:nth-child(5) {
+
+.progress>div:nth-child(5) {
     animation-delay: 0.65s;
 }
 
 @keyframes progressDot {
+
     0%,
     20% {
         left: 0;
@@ -162,16 +160,16 @@ body {
     overflow: hidden;
 }
 
-.pagination-view > div {
+.pagination-view>div {
     display: none;
 }
 
 /* 与 consent 相同的左右滑入动画 */
-.pagination-view > div.slide-in-next {
+.pagination-view>div.slide-in-next {
     animation: show-from-right 0.25s cubic-bezier(0.5, 0, 0.5, 1) both;
 }
 
-.pagination-view > div.slide-in-back {
+.pagination-view>div.slide-in-back {
     animation: show-from-left 0.25s cubic-bezier(0.5, 0, 0.5, 1) both;
 }
 
@@ -406,7 +404,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .progress > div {
+    .progress>div {
         animation: none;
         opacity: 0.6;
         left: 0;
@@ -416,8 +414,8 @@ body {
     }
 
     .card,
-    .pagination-view > div.slide-in-next,
-    .pagination-view > div.slide-in-back {
+    .pagination-view>div.slide-in-next,
+    .pagination-view>div.slide-in-back {
         animation: none;
     }
 }

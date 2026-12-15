@@ -2,68 +2,92 @@
 
 // ========== 内嵌页面 ==========
 const NOT_FOUND_HTML = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head><meta charset="utf-8">
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<title>404 Not Found - AyFiles</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>404 - AyFiles</title><style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:#fafafa;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.container{display:table;width:100%;height:100%}
-.wrapper{display:table-cell;vertical-align:middle;text-align:center;padding:24px 24px 60px}
-.card{display:inline-block;width:100%;max-width:440px;padding:40px 24px 44px;text-align:center;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.code{font-size:72px;font-weight:500;line-height:1;letter-spacing:4px;color:#1976d2}
-h1{margin:16px 0 8px;font-size:20px;font-weight:500;line-height:1.6;letter-spacing:.15px;color:rgba(0,0,0,.87)}
-p{margin:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:.25px;color:rgba(0,0,0,.6)}
-.footer{position:fixed;bottom:0;left:0;width:100%;padding:12px 16px;text-align:center;font-size:12px;line-height:1.5;color:rgba(0,0,0,.54);background:transparent}
-@media(prefers-color-scheme:dark){body{background:#121212}.card{background:#1e1e1e;border-color:rgba(255,255,255,.12);box-shadow:0 2px 4px rgba(0,0,0,.6)}.code{color:#90caf9}h1{color:rgba(255,255,255,.87)}p{color:rgba(255,255,255,.6)}.footer{color:rgba(255,255,255,.54)}}
+<script>async function startWave(){const titles=document.querySelectorAll(".header-title");if(!titles.length)return;const total=titles.length,duration=1.3,interval=.3;titles.forEach((el)=>{el.style.animation="none";void el.offsetHeight;el.style.animation=\`colorChange \${duration}s ease forwards\`;const index=Array.from(titles).indexOf(el);el.style.animationDelay=index*interval+"s";el.style.animationPlayState="running"});await new Promise((resolve)=>setTimeout(resolve,1000));const lastDelay=(total-1)*interval,totalTime=lastDelay+duration;setTimeout(startWave,totalTime*1000)}document.addEventListener("DOMContentLoaded",startWave);</script>
+<style>
+.header-title{font-weight:bold;user-select:none;font-size:22px;display:inline-block;--text-color:#3f80ca;color:var(--text-color)}
+.header{font-size:0}
+@keyframes colorChange{0%{color:var(--text-color)}50%{color:#8eaccf}100%{color:var(--text-color)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI","Helvetica Neue","Lucida Grande","Roboto","Ebrima","Nirmala UI","Gadugi","Segoe Xbox Symbol","Segoe UI Symbol","Meiryo UI","Khmer UI","Tunga","Lao UI","Raavi","Iskoola Pota","Latha","Leelawadee","Microsoft YaHei UI","Microsoft JhengHei UI","Malgun Gothic","Estrangelo Edessa","Microsoft Himalaya",sans-serif,"Microsoft New Tai Lue","Microsoft PhagsPa","Microsoft Tai Le","Microsoft Yi Baiti","Mongolian Baiti","MV Boli","Myanmar Text","Cambria Math"}
+p{font-size:15px;line-height:1.25rem;color:#1b1b1b}
+body{overflow:hidden;background:#f4f2f9;display:flex;justify-content:center;color-scheme:light;align-items:center;min-height:100vh;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768"><rect width="1366" height="768" fill="%23000000"/><g fill="%23FFFFFF"><path fill-opacity="0.0392" d="M 1029.4 357.5 L 1366 759.1 L 1366 0 L 1137.7 0 Z"/><path fill-opacity="0.1569" d="M 1138.1 0 L 993.3 768 L 1366 768 L 1366 244 C 1290.7 121.6 1219.2 41.1 1178.7 0 Z"/><path fill-opacity="0.2000" d="M 949.8 768 c 92.6 -170.6 213 -440.3 269.4 -768 L 585 0 L 587.1 766 Z"/><path fill-opacity="0.2588" d="M 1175.6 768 C 1123.6 563.3 1027.4 275.2 856.2 0 L 476.4 0 L 471.1 768 Z"/><path fill-opacity="0.3569" d="M 777.5 768 C 661.9 348.8 427.2 21.4 401.2 25.4 L 323.1 768 Z"/><path fill-opacity="0.4392" d="M 178.44 766.86 L 308.7 768 C 381.7 604.6 481.6 344.3 562.2 0 L 0 0 Z"/><path fill-opacity="0.5098" d="M 146 0 L 0 0 L 0 768 L 394.2 768 C 327.7 475.3 228.5 201 146 0 Z"/></g><rect width="1366" height="768" fill="%234285F4" fill-opacity="0.8"/></svg>');background-size:cover;background-repeat:no-repeat;background-position:14.6% 22.8%}
+.card{animation:fadeIn .3s ease-in;position:relative;max-width:calc(100% - 40px);width:440px;padding:44px;background-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);min-width:320px;overflow:hidden}
+.pageTitle{color:#1b1b1b;font-size:1.5rem;font-weight:600;margin-top:16px;margin-bottom:12px}
+.pageDescription{margin-bottom:12px;margin-top:0}
+.pagination-view{position:relative;overflow:hidden}
+.pagination-view>div{display:none}
+.pagination-view>div.slide-in-next{animation:show-from-right .25s cubic-bezier(.5,0,.5,1) both}
+.pagination-view>div.slide-in-back{animation:show-from-left .25s cubic-bezier(.5,0,.5,1) both}
+footer{text-align: center;width:100%;bottom:0;position:absolute;margin-bottom:5px;color:#000}
+@keyframes show-from-right{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes show-from-left{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pagination-view>div.slide-in-next,.pagination-view>div.slide-in-back{animation:none}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@media (max-width:600px){body{background-image:none;background-color:#fff;align-items:flex-start}.card{width:100vw;max-width:100vw;min-height:100vh;min-height:100dvh;padding:24px;margin:0;border-radius:0;box-shadow:none}}
 </style></head>
-<body><div class="container"><div class="wrapper"><div class="card">
-<div class="code">404</div>
-<h1>文件不存在</h1>
-<p>你访问的文件不存在，或已过期、已被删除。</p></div></div></div>
-<div class="footer">© AeYunDian AyFiles. All rights reserved.</div>
-</body></html>`;
+<body>
+<noscript><style>.pagination-view>div{display: unset !important}</style></noscript>
+<div class="card">
+<div class="header"><span class="header-title">A</span><span class="header-title">y</span><span class="header-title">F</span><span class="header-title">i</span><span class="header-title">l</span><span class="header-title">e</span><span class="header-title">s</span></div>
+<div class="pagination-view"><div class="step1"><div class="pageTitle">文件不存在</div><p class="pageDescription"><span>你访问的文件不存在，或已过期、已被删除。</span></p></div></div>
+</div><footer>&copy; 2026 AeYunDian AyFiles. All rights reserved.</footer><script>
+const $=(sel,ctx=document)=>ctx.querySelector(sel);const pages={s1:$("div.step1")};let currentPage=null;function changePage(target,direction="next"){if(!pages[target])return;if(target===currentPage)return;Object.keys(pages).forEach((key)=>{pages[key].style.display="none";pages[key].classList.remove("slide-in-next","slide-in-back")});const activeEl=pages[target];activeEl.style.display="block";void activeEl.offsetWidth;activeEl.classList.add(direction==="back"?"slide-in-back":"slide-in-next");currentPage=target}changePage("s1","back");
+</script></body>
+</html>`;
 
 function passwordPage(hasError) {
   const html = `<!DOCTYPE html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
+<title>文件访问保护 - AyFiles</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>文件访问保护 - AyFiles</title><style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:table;width:100%;height:100%;background:#fafafa;font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.wrapper{display:table-cell;vertical-align:middle;text-align:center;padding:24px}
-.card{display:inline-block;width:100%;max-width:400px;padding:32px 24px 36px;text-align:left;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.icon{text-align:center;margin-bottom:8px;color:#1976d2}
-.icon svg{display:inline-block;vertical-align:middle}
-.lock-path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-h1{margin:0 0 6px;font-size:20px;font-weight:500;line-height:1.5;letter-spacing:.15px;text-align:center;color:rgba(0,0,0,.87)}
-p.sub{margin:0 0 22px;font-size:13px;line-height:1.5;letter-spacing:.25px;text-align:center;color:rgba(0,0,0,.6)}
+<script>
+async function startWave(){const titles=document.querySelectorAll(".header-title");if(!titles.length)return;const total=titles.length,duration=1.3,interval=.3;titles.forEach((el)=>{el.style.animation="none";void el.offsetHeight;el.style.animation=\`colorChange \${duration}s ease forwards\`;const index=Array.from(titles).indexOf(el);el.style.animationDelay=index*interval+"s";el.style.animationPlayState="running"});await new Promise((resolve)=>setTimeout(resolve,1000));const lastDelay=(total-1)*interval,totalTime=lastDelay+duration;setTimeout(startWave,totalTime*1000)}document.addEventListener("DOMContentLoaded",startWave);
+</script>
+<style>
+.header-title{font-weight:bold;user-select:none;font-size:22px;display:inline-block;--text-color:#3f80ca;color:var(--text-color)}
+.header{font-size:0}
+@keyframes colorChange{0%{color:var(--text-color)}50%{color:#8eaccf}100%{color:var(--text-color)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI","Helvetica Neue","Lucida Grande","Roboto","Ebrima","Nirmala UI","Gadugi","Segoe Xbox Symbol","Segoe UI Symbol","Meiryo UI","Khmer UI","Tunga","Lao UI","Raavi","Iskoola Pota","Latha","Leelawadee","Microsoft YaHei UI","Microsoft JhengHei UI","Malgun Gothic","Estrangelo Edessa","Microsoft Himalaya",sans-serif,"Microsoft New Tai Lue","Microsoft PhagsPa","Microsoft Tai Le","Microsoft Yi Baiti","Mongolian Baiti","MV Boli","Myanmar Text","Cambria Math"}
+p{font-size:15px;line-height:1.25rem;color:#1b1b1b}
+.card{animation:fadeIn .3s ease-in;position:relative;max-width:calc(100% - 40px);width:440px;padding:44px;background-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);min-width:320px;overflow:hidden}
+body{overflow:hidden;background:#f4f2f9;display:flex;justify-content:center;color-scheme:light;align-items:center;min-height:100vh;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768"><rect width="1366" height="768" fill="%23000000"/><g fill="%23FFFFFF"><path fill-opacity="0.0392" d="M 1029.4 357.5 L 1366 759.1 L 1366 0 L 1137.7 0 Z"/><path fill-opacity="0.1569" d="M 1138.1 0 L 993.3 768 L 1366 768 L 1366 244 C 1290.7 121.6 1219.2 41.1 1178.7 0 Z"/><path fill-opacity="0.2000" d="M 949.8 768 c 92.6 -170.6 213 -440.3 269.4 -768 L 585 0 L 587.1 766 Z"/><path fill-opacity="0.2588" d="M 1175.6 768 C 1123.6 563.3 1027.4 275.2 856.2 0 L 476.4 0 L 471.1 768 Z"/><path fill-opacity="0.3569" d="M 777.5 768 C 661.9 348.8 427.2 21.4 401.2 25.4 L 323.1 768 Z"/><path fill-opacity="0.4392" d="M 178.44 766.86 L 308.7 768 C 381.7 604.6 481.6 344.3 562.2 0 L 0 0 Z"/><path fill-opacity="0.5098" d="M 146 0 L 0 0 L 0 768 L 394.2 768 C 327.7 475.3 228.5 201 146 0 Z"/></g><rect width="1366" height="768" fill="%234285F4" fill-opacity="0.8"/></svg>');background-size:cover;background-repeat:no-repeat;background-position:14.6% 22.8%}
+.pageTitle{color:#1b1b1b;font-size:1.5rem;font-weight:600;margin-top:16px;margin-bottom:12px}
+.pageDescription{margin-bottom:12px;margin-top:0}
+.pagination-view{position:relative;overflow:hidden}
+.pagination-view>div{display:none}
+.pagination-view>div.slide-in-next{animation:show-from-right .25s cubic-bezier(.5,0,.5,1) both}
+.pagination-view>div.slide-in-back{animation:show-from-left .25s cubic-bezier(.5,0,.5,1) both}
+footer{text-align: center;width:100%;bottom:0;position:absolute;margin-bottom:5px;color:#fff}
+@keyframes show-from-right{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes show-from-left{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pagination-view>div.slide-in-next,.pagination-view>div.slide-in-back{animation:none}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@media (max-width:600px){body{background-image:none;background-color:#fff;align-items:flex-start}.card{width:100vw;max-width:100vw;min-height:100vh;min-height:100dvh;padding:24px;margin:0;border-radius:0;box-shadow:none}}
 input[type="password"]{width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.32);border-radius:4px;background:#fff;color:rgba(0,0,0,.87);font-size:15px;font-family:inherit;line-height:1.4;outline:none}
 input[type="password"]:focus{border-color:#1976d2}
-button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:4px;background:#1976d2;color:#fff;font-size:15px;font-weight:500;font-family:inherit;letter-spacing:.5px;cursor:pointer}
+button{width:100%;margin-top:14px;padding:12px;border:none;background:#1976d2;color:#fff;font-size:15px;font-weight:500;font-family:inherit;letter-spacing:.5px;cursor:pointer}
 button:hover{background:#1565c0}
 button:active{background:#0d47a1}
-.footer{position:fixed;bottom:0;left:0;width:100%;padding:12px 16px;text-align:center;font-size:12px;line-height:1.5;color:rgba(0,0,0,.54);background:transparent}
 .error{margin-bottom:14px;padding:10px 12px;border-radius:4px;background:#fdecea;border:1px solid #f5c6cb;color:#b71c1c;font-size:13px;line-height:1.5;text-align:center}
-@media(prefers-color-scheme:dark){body{background:#121212}.footer{color:rgba(255,255,255,.54)}.card{background:#1e1e1e;border-color:rgba(255,255,255,.12);box-shadow:0 2px 4px rgba(0,0,0,.6)}.icon{color:#90caf9}h1{color:rgba(255,255,255,.87)}p.sub{color:rgba(255,255,255,.6)}input[type="password"]{background:#121212;color:rgba(255,255,255,.87);border-color:rgba(255,255,255,.32)}input[type="password"]:focus{border-color:#90caf9}button{background:#90caf9;color:rgba(0,0,0,.87)}button:hover{background:#64b5f6}button:active{background:#42a5f5}.error{background:rgba(244,67,54,.16);border-color:rgba(244,67,54,.4);color:#ef9a9a}}
 </style></head>
-<body><div class="wrapper"><div class="card"><div class="icon">
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M0 0h24v24H0z" fill="none"/>
-<path class="lock-path" pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.86 15.86A9.7 9.7 0 0 0 21 11.237V7.748c0-1.405 0-2.108-.45-2.834s-.913-.957-1.841-1.419C16.817 2.554 14.5 2 12 2c-1.852 0-3.603.304-5.156.844M4.142 4.142c-.266.198-.48.43-.692.772C3 5.64 3 6.343 3 7.748v3.49c0 5.683 4.542 8.842 7.173 10.196c.734.377 1.1.566 1.827.566s1.093-.189 1.827-.566c1.253-.645 2.94-1.7 4.364-3.243M2 2l20 20"/>
-</svg></div>
-<h1>受保护的文件</h1>
-<p class="sub">该文件需要密码才能访问</p>
-${hasError ? '<div class="error">密码错误，请重试</div>' : ""}
+<body>
+<noscript><style>.pagination-view>div{display: unset !important}</style></noscript>
+<div class="card">
+<div class="header"><span class="header-title">A</span><span class="header-title">y</span><span class="header-title">F</span><span class="header-title">i</span><span class="header-title">l</span><span class="header-title">e</span><span class="header-title">s</span></div>
+<div class="pagination-view"><div class="step1"><div class="pageTitle">受保护的文件</div><p class="pageDescription"><span>该文件需要密码才能访问</span></p>${hasError ? '<div class="error">密码错误，请重试</div>' : ""}
 <form method="POST" action="">
 <input type="password" name="password" placeholder="请输入访问密码" required autofocus>
 <button type="submit">下载</button>
-</form></div></div><div class="footer">© AeYunDian AyFiles. All rights reserved.</div></body>
+</form></div></div>
+</div><footer>&copy; 2026 AeYunDian AyFiles. All rights reserved.</footer><script>
+const $=(sel,ctx=document)=>ctx.querySelector(sel);const pages={s1:$("div.step1")};let currentPage=null;function changePage(target,direction="next"){if(!pages[target])return;if(target===currentPage)return;Object.keys(pages).forEach((key)=>{pages[key].style.display="none";pages[key].classList.remove("slide-in-next","slide-in-back")});const activeEl=pages[target];activeEl.style.display="block";void activeEl.offsetWidth;activeEl.classList.add(direction==="back"?"slide-in-back":"slide-in-next");currentPage=target}changePage("s1","back");
+</script></body>
 </html>`;
+
   return new Response(html, {
     status: hasError ? 403 : 401,
     headers: { "Content-Type": "text/html; charset=utf-8" },

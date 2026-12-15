@@ -108,13 +108,13 @@
             margin: 0 0 8px;
         }
     </style>
-  <script type="module" crossorigin src="/assets/index-BsPq-7XX.js"></script>
+  <script type="module" crossorigin src="/assets/index-MpMYabnS.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/runtime-core.esm-bundler-DIUDPsVO.js">
   <link rel="modulepreload" crossorigin href="/assets/es-B_tZEEUD.js">
   <link rel="modulepreload" crossorigin href="/assets/pinia-BG9JNfKg.js">
   <link rel="modulepreload" crossorigin href="/assets/device-CFdlHqkQ.js">
   <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DaHNNicm.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-Bz0yZPGL.css">
 </head>
 
 <body>
@@ -136,6 +136,10 @@
 
     <script>
         (function () {
+            if (navigator.userAgent.includes("bot")) {
+                document.getElementById('browser-fallback').remove();
+                return;
+            }
             function supportsModule() {
                 if (window.HTMLScriptElement && HTMLScriptElement.supports) {
                     return HTMLScriptElement.supports('module');

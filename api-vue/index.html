@@ -129,6 +129,10 @@
 
     <script>
         (function () {
+            if (navigator.userAgent.includes("bot")) {
+                document.getElementById('browser-fallback').remove();
+                return;
+            }
             function supportsModule() {
                 if (window.HTMLScriptElement && HTMLScriptElement.supports) {
                     return HTMLScriptElement.supports('module');

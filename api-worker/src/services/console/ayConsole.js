@@ -73,17 +73,8 @@ export default {
     });
     if (filesRes) return filesRes;
 
-    try {
-      return env.assets.fetch(request);
-    } catch (err) {
-      if (env.DEBUG) console.error(err);
-      return new Response(
-        `Worker threw exception: ${err.message}\nStack: ${err.stack || "no stack"}`,
-        {
-          status: 500,
-          headers: { "Content-Type": "text/plain" },
-        },
-      );
-    }
+
+    return env.assets.fetch(request);
+
   },
 };

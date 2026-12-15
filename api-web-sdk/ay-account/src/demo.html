@@ -2,6 +2,17 @@
 <html lang="zh-CN" data-theme="auto">
 
 <head>
+    <script>
+        (function () {
+            if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+                document.open();
+                document.write(`<div style="padding: 24px; font-family: sans-serif; color: #c00; font-size: 18px;">不支持公网访问</div>`);
+                document.close();
+                window.stop();
+                throw new Error("不支持公网访问");
+            }
+        })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
@@ -389,7 +400,9 @@ account.login({ scrim: false }); // 电脑端全屏去掉半透明遮罩
     <script src="./main.js?v=3.2.2"></script>
     <script>
         "use strict";
-
+        if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+            throw new Error("不支持公网访问");
+        }
         (() => {
             const $ = (sel, ctx = document) => ctx.querySelector(sel);
 

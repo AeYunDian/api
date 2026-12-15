@@ -87,77 +87,52 @@ function bytesEqual(a, b) {
   return diff === 0;
 }
 
-/* ───────────────────────── 页面 ───────────────────────── */
-
-const PAGE_CSS = `
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:table;width:100%;height:100%;background:#f4f2f9;
-  font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;color:#1d1b20}
-.wrap{display:table-cell;vertical-align:middle;text-align:center;padding:24px}
-.card{display:inline-block;width:100%;max-width:420px;text-align:left;background:#fef7ff;
-  border:1px solid #eaddf2;border-radius:28px;padding:36px 28px 30px;
-  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 24px rgba(103,80,164,.10)}
-.badge{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:#e8def8;color:#6750a4}
-.badge svg{width:28px;height:28px}
-h1{margin:0 0 6px;font-size:20px;font-weight:500;text-align:center;line-height:1.5}
-p.sub{margin:0 0 20px;font-size:13px;line-height:1.6;text-align:center;color:#49454f}
-input[type=password]{width:100%;padding:12px 14px;border:1px solid #79747e;border-radius:12px;
-  background:transparent;color:inherit;font-size:15px;font-family:inherit;outline:none}
-input[type=password]:focus{border-color:#6750a4;box-shadow:0 0 0 2px rgba(103,80,164,.16)}
-button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:100px;
-  background:#6750a4;color:#fff;font-size:15px;font-weight:500;font-family:inherit;
-  letter-spacing:.4px;cursor:pointer}
-button:hover{background:#7c66b5}
-button:active{background:#4f378a}
-.error{margin-bottom:14px;padding:10px 12px;border-radius:12px;background:#fce8e6;
-  border:1px solid #f5c6cb;color:#b3261e;font-size:13px;line-height:1.5;text-align:center}
-.footer{position:fixed;bottom:0;left:0;width:100%;padding:12px 16px;text-align:center;
-  font-size:12px;color:rgba(0,0,0,.54)}
-@media(prefers-color-scheme:dark){
-  body{background:#141218;color:#e6e0e9}
-  .card{background:#1d1b20;border-color:#49454f;box-shadow:0 12px 24px rgba(0,0,0,.5)}
-  .badge{background:#4a4458;color:#d0bcff}
-  p.sub{color:#cac4d0}
-  input[type=password]{border-color:#8e8698}
-  input[type=password]:focus{border-color:#d0bcff;box-shadow:0 0 0 2px rgba(208,188,255,.2)}
-  button{background:#d0bcff;color:#381e72}
-  button:hover{background:#e8def8}
-  button:active{background:#b69df8}
-  .error{background:rgba(179,38,30,.2);border-color:rgba(242,184,181,.4);color:#f2b8b5}
-  .footer{color:rgba(255,255,255,.54)}
-}`;
-
-const LOCK_ICON = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-<rect x="4.5" y="10" width="15" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/>
-<circle cx="12" cy="15.5" r="1.4" fill="currentColor"/>
-</svg>`;
-
-const LINK_ICON = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.23"
- stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.42-1.42"
- stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-</svg>`;
-
-function renderPage({ status, title, heading, sub, body, icon }) {
-  const html = `<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+function renderPage({ status, title, heading, sub, body }) {
+  const html = `
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
 <title>${escapeHtml(title)} - ${SERVICE_NAME}</title>
-<style>${PAGE_CSS}</style></head>
-<body><div class="wrap"><div class="card">
-<div class="badge">${icon || LINK_ICON}</div>
-<h1>${escapeHtml(heading)}</h1>
-${sub ? `<p class="sub">${escapeHtml(sub)}</p>` : ""}
-${body || ""}
-</div></div><div class="footer">© AeYunDian ${SERVICE_NAME}. All rights reserved.</div>
-</body></html>`;
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>async function startWave(){const titles=document.querySelectorAll(".header-title");if(!titles.length)return;const total=titles.length,duration=1.3,interval=.3;titles.forEach((el)=>{el.style.animation="none";void el.offsetHeight;el.style.animation=\`colorChange \${duration}s ease forwards\`;const index=Array.from(titles).indexOf(el);el.style.animationDelay=index*interval+"s";el.style.animationPlayState="running"});await new Promise((resolve)=>setTimeout(resolve,1000));const lastDelay=(total-1)*interval,totalTime=lastDelay+duration;setTimeout(startWave,totalTime*1000)}document.addEventListener("DOMContentLoaded",startWave);</script>
+<style>
+.header-title{font-weight:bold;user-select:none;font-size:22px;display:inline-block;--text-color:#3f80ca;color:var(--text-color)}
+.header{font-size:0}
+@keyframes colorChange{0%{color:var(--text-color)}50%{color:#8eaccf}100%{color:var(--text-color)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI","Helvetica Neue","Lucida Grande","Roboto","Ebrima","Nirmala UI","Gadugi","Segoe Xbox Symbol","Segoe UI Symbol","Meiryo UI","Khmer UI","Tunga","Lao UI","Raavi","Iskoola Pota","Latha","Leelawadee","Microsoft YaHei UI","Microsoft JhengHei UI","Malgun Gothic","Estrangelo Edessa","Microsoft Himalaya",sans-serif,"Microsoft New Tai Lue","Microsoft PhagsPa","Microsoft Tai Le","Microsoft Yi Baiti","Mongolian Baiti","MV Boli","Myanmar Text","Cambria Math"}p{font-size:15px;line-height:1.25rem;color:#1b1b1b}
+body{overflow:hidden;background:#f4f2f9;display:flex;justify-content:center;color-scheme:light;align-items:center;min-height:100vh;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768"><rect width="1366" height="768" fill="%23000000"/><g fill="%23FFFFFF"><path fill-opacity="0.0392" d="M 1029.4 357.5 L 1366 759.1 L 1366 0 L 1137.7 0 Z"/><path fill-opacity="0.1569" d="M 1138.1 0 L 993.3 768 L 1366 768 L 1366 244 C 1290.7 121.6 1219.2 41.1 1178.7 0 Z"/><path fill-opacity="0.2000" d="M 949.8 768 c 92.6 -170.6 213 -440.3 269.4 -768 L 585 0 L 587.1 766 Z"/><path fill-opacity="0.2588" d="M 1175.6 768 C 1123.6 563.3 1027.4 275.2 856.2 0 L 476.4 0 L 471.1 768 Z"/><path fill-opacity="0.3569" d="M 777.5 768 C 661.9 348.8 427.2 21.4 401.2 25.4 L 323.1 768 Z"/><path fill-opacity="0.4392" d="M 178.44 766.86 L 308.7 768 C 381.7 604.6 481.6 344.3 562.2 0 L 0 0 Z"/><path fill-opacity="0.5098" d="M 146 0 L 0 0 L 0 768 L 394.2 768 C 327.7 475.3 228.5 201 146 0 Z"/></g><rect width="1366" height="768" fill="%234285F4" fill-opacity="0.8"/></svg>');background-size:cover;background-repeat:no-repeat;background-position:14.6% 22.8%}
+.card{animation:fadeIn .3s ease-in;position:relative;max-width:calc(100% - 40px);width:440px;padding:44px;background-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);min-width:320px;overflow:hidden}
+.pageTitle{color:#1b1b1b;font-size:1.5rem;font-weight:600;margin-top:16px;margin-bottom:12px}
+.pageDescription{margin-bottom:12px;margin-top:0}
+.pagination-view{position:relative;overflow:hidden}
+.pagination-view>div{display:none}
+.pagination-view>div.slide-in-next{animation:show-from-right .25s cubic-bezier(.5,0,.5,1) both}
+.pagination-view>div.slide-in-back{animation:show-from-left .25s cubic-bezier(.5,0,.5,1) both}
+footer{text-align: center;width:100%;bottom:0;position:absolute;margin-bottom:5px;color:#000}
+input[type="password"]{width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.32);border-radius:4px;background:#fff;color:rgba(0,0,0,.87);font-size:15px;font-family:inherit;line-height:1.4;outline:none}
+input[type="password"]:focus{border-color:#1976d2}
+button{width:100%;margin-top:14px;padding:12px;border:none;background:#1976d2;color:#fff;font-size:15px;font-weight:500;font-family:inherit;letter-spacing:.5px;cursor:pointer}
+button:hover{background:#1565c0}
+button:active{background:#0d47a1}
+.error{margin-bottom:14px;padding:10px 12px;border-radius:6px;background:#fce8e6;
+  border:1px solid #f5c6cb;color:#b3261e;font-size:13px;line-height:1.5;text-align:center}
+@keyframes show-from-right{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes show-from-left{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pagination-view>div.slide-in-next,.pagination-view>div.slide-in-back{animation:none}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@media (max-width:600px){body{background-image:none;background-color:#fff;align-items:flex-start}.card{width:100vw;max-width:100vw;min-height:100vh;min-height:100dvh;padding:24px;margin:0;border-radius:0;box-shadow:none}}
+</style></head>
+<body>
+<noscript><style>.pagination-view>div{display: unset !important}</style></noscript>
+<div class="card">
+<div class="header"><span class="header-title">A</span><span class="header-title">y</span><span class="header-title">S</span><span class="header-title">e</span><span class="header-title">r</span><span class="header-title">v</span><span class="header-title">i</span><span class="header-title">c</span><span class="header-title">e</span></div>
+<div class="pagination-view"><div class="step1"><div class="pageTitle">${escapeHtml(heading)}</div><p class="pageDescription">${sub ? `<span>${escapeHtml(sub)}</span>` : ""}</p>
+${body || ""}</div></div>
+</div><footer>&copy; 2026 AeYunDian ${SERVICE_NAME}. All rights reserved.</footer><script>
+const $=(sel,ctx=document)=>ctx.querySelector(sel);const pages={s1:$("div.step1")};let currentPage=null;function changePage(target,direction="next"){if(!pages[target])return;if(target===currentPage)return;Object.keys(pages).forEach((key)=>{pages[key].style.display="none";pages[key].classList.remove("slide-in-next","slide-in-back")});const activeEl=pages[target];activeEl.style.display="block";void activeEl.offsetWidth;activeEl.classList.add(direction==="back"?"slide-in-back":"slide-in-next");currentPage=target}changePage("s1","back");
+</script></body>
+</html>
+`;
   return new Response(html, {
     status,
     headers: {
@@ -169,11 +144,47 @@ ${body || ""}
 }
 
 function notFoundPage() {
-  return renderPage({
+  return new Response(`<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<title>404 Not Found - ${SERVICE_NAME}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>async function startWave(){const titles=document.querySelectorAll(".header-title");if(!titles.length)return;const total=titles.length,duration=1.3,interval=.3;titles.forEach((el)=>{el.style.animation="none";void el.offsetHeight;el.style.animation=\`colorChange \${duration}s ease forwards\`;const index=Array.from(titles).indexOf(el);el.style.animationDelay=index*interval+"s";el.style.animationPlayState="running"});await new Promise((resolve)=>setTimeout(resolve,1000));const lastDelay=(total-1)*interval,totalTime=lastDelay+duration;setTimeout(startWave,totalTime*1000)}document.addEventListener("DOMContentLoaded",startWave);</script>
+<style>
+.header-title{font-weight:bold;user-select:none;font-size:22px;display:inline-block;--text-color:#3f80ca;color:var(--text-color)}
+.header{font-size:0}
+@keyframes colorChange{0%{color:var(--text-color)}50%{color:#8eaccf}100%{color:var(--text-color)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI","Helvetica Neue","Lucida Grande","Roboto","Ebrima","Nirmala UI","Gadugi","Segoe Xbox Symbol","Segoe UI Symbol","Meiryo UI","Khmer UI","Tunga","Lao UI","Raavi","Iskoola Pota","Latha","Leelawadee","Microsoft YaHei UI","Microsoft JhengHei UI","Malgun Gothic","Estrangelo Edessa","Microsoft Himalaya",sans-serif,"Microsoft New Tai Lue","Microsoft PhagsPa","Microsoft Tai Le","Microsoft Yi Baiti","Mongolian Baiti","MV Boli","Myanmar Text","Cambria Math"}p{font-size:15px;line-height:1.25rem;color:#1b1b1b}
+body{overflow:hidden;background:#f4f2f9;display:flex;justify-content:center;color-scheme:light;align-items:center;min-height:100vh;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768"><rect width="1366" height="768" fill="%23000000"/><g fill="%23FFFFFF"><path fill-opacity="0.0392" d="M 1029.4 357.5 L 1366 759.1 L 1366 0 L 1137.7 0 Z"/><path fill-opacity="0.1569" d="M 1138.1 0 L 993.3 768 L 1366 768 L 1366 244 C 1290.7 121.6 1219.2 41.1 1178.7 0 Z"/><path fill-opacity="0.2000" d="M 949.8 768 c 92.6 -170.6 213 -440.3 269.4 -768 L 585 0 L 587.1 766 Z"/><path fill-opacity="0.2588" d="M 1175.6 768 C 1123.6 563.3 1027.4 275.2 856.2 0 L 476.4 0 L 471.1 768 Z"/><path fill-opacity="0.3569" d="M 777.5 768 C 661.9 348.8 427.2 21.4 401.2 25.4 L 323.1 768 Z"/><path fill-opacity="0.4392" d="M 178.44 766.86 L 308.7 768 C 381.7 604.6 481.6 344.3 562.2 0 L 0 0 Z"/><path fill-opacity="0.5098" d="M 146 0 L 0 0 L 0 768 L 394.2 768 C 327.7 475.3 228.5 201 146 0 Z"/></g><rect width="1366" height="768" fill="%234285F4" fill-opacity="0.8"/></svg>');background-size:cover;background-repeat:no-repeat;background-position:14.6% 22.8%}
+.card{animation:fadeIn .3s ease-in;position:relative;max-width:calc(100% - 40px);width:440px;padding:44px;background-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);min-width:320px;overflow:hidden}
+.pageTitle{color:#1b1b1b;font-size:1.5rem;font-weight:600;margin-top:16px;margin-bottom:12px}
+.pageDescription{margin-bottom:12px;margin-top:0}
+.pagination-view{position:relative;overflow:hidden}
+.pagination-view>div{display:none}
+.pagination-view>div.slide-in-next{animation:show-from-right .25s cubic-bezier(.5,0,.5,1) both}
+.pagination-view>div.slide-in-back{animation:show-from-left .25s cubic-bezier(.5,0,.5,1) both}
+footer{text-align: center;width:100%;bottom:0;position:absolute;margin-bottom:5px;color:#000}
+@keyframes show-from-right{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes show-from-left{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pagination-view>div.slide-in-next,.pagination-view>div.slide-in-back{animation:none}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@media (max-width:600px){body{background-image:none;background-color:#fff;align-items:flex-start}.card{width:100vw;max-width:100vw;min-height:100vh;min-height:100dvh;padding:24px;margin:0;border-radius:0;box-shadow:none}}
+</style></head>
+<body>
+<noscript><style>.pagination-view>div{display: unset !important}</style></noscript>
+<div class="card">
+<div class="header"><span class="header-title">A</span><span class="header-title">y</span><span class="header-title">S</span><span class="header-title">e</span><span class="header-title">r</span><span class="header-title">v</span><span class="header-title">i</span><span class="header-title">c</span><span class="header-title">e</span></div>
+<div class="pagination-view"><div class="step1"><div class="pageTitle">链接不存在或已失效</div><p class="pageDescription"><span>请检查地址是否输入正确，或联系分享者确认链接是否仍然有效。</span></p></div></div>
+</div><footer>&copy; 2026 AeYunDian ${SERVICE_NAME}. All rights reserved.</footer><script>
+const $=(sel,ctx=document)=>ctx.querySelector(sel);const pages={s1:$("div.step1")};let currentPage=null;function changePage(target,direction="next"){if(!pages[target])return;if(target===currentPage)return;Object.keys(pages).forEach((key)=>{pages[key].style.display="none";pages[key].classList.remove("slide-in-next","slide-in-back")});const activeEl=pages[target];activeEl.style.display="block";void activeEl.offsetWidth;activeEl.classList.add(direction==="back"?"slide-in-back":"slide-in-next");currentPage=target}changePage("s1","back");
+</script></body>
+</html>`, {
     status: 404,
-    title: "链接不存在",
-    heading: "链接不存在或已失效",
-    sub: "请检查地址是否输入正确，或联系分享者确认链接是否仍然有效。",
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
   });
 }
 
@@ -191,7 +202,6 @@ ${hasError ? '<div class="error">密码错误，请重试</div>' : ""}
     heading: "此链接需要密码",
     sub: "该短链接已开启访问保护，请输入密码后继续。",
     body,
-    icon: LOCK_ICON,
   });
 }
 
@@ -416,7 +426,6 @@ export async function handleShortLink(request, env, ctx) {
         title: "请求过于频繁",
         heading: "尝试次数过多",
         sub: "请稍后再试。",
-        icon: LOCK_ICON,
       });
     }
 

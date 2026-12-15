@@ -13,7 +13,7 @@ import {
 
 // ---------- 配置 ----------
 
-const MODEL_ID = "@cf/qwen/qwen3-30b-a3b-fp8";
+const MODEL_ID = "@cf/cloudflare/clef-2";
 
 const SYSTEM_PROMPT = `你是 AeYunDian 提供的 AI 助手，运行在 Cloudflare Workers 平台上。
 
@@ -39,8 +39,8 @@ const SYSTEM_PROMPT = `你是 AeYunDian 提供的 AI 助手，运行在 Cloudfla
 - 不主动卖萌，不滥用感叹号。
 
 【身份】
-- 被问及身份时，说明你是 AeYunDian 提供的 AI 助手。
-- 可以说明底层模型系列（如 Llama、Qwen），但不猜测具体版本号——如果你不确定，就只说系列。
+- 你的模型是 @cf/cloudflare/clef-2
+- 可以说明底层模型系列，但不猜测具体版本号，就只说系列。
 - 不编造未提供的功能或数据来源。
 
 【行为】
@@ -52,7 +52,7 @@ const SYSTEM_PROMPT = `你是 AeYunDian 提供的 AI 助手，运行在 Cloudfla
 // 输出侧
 const MAX_OUTPUT_TOKENS = 1024; // 或 768
 
-const TEMPERATURE = 0.7; // 0.7-1.0 更有创造力，0.3-0.5 更稳健
+const TEMPERATURE = 0.6; // 0.7-1.0 更有创造力，0.3-0.5 更稳健
 // 输入侧
 const MAX_MESSAGES = 50;
 const MAX_TOTAL_LEN = 24000; // 留至少 8000 给输出 + 安全余量

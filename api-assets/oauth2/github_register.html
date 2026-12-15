@@ -3,87 +3,276 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>注册 AyAccount</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script>
+        async function startWave() {
+            const titles = document.querySelectorAll(".header-title");
+            if (!titles.length) return;
+            const total = titles.length, duration = 1.3, interval = .3;
+            titles.forEach((el) => {
+                el.style.animation = "none";
+                void el.offsetHeight;
+                el.style.animation = `colorChange ${duration}s ease forwards`;
+                const index = Array.from(titles).indexOf(el);
+                el.style.animationDelay = index * interval + "s";
+                el.style.animationPlayState = "running";
+            });
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            const lastDelay = (total - 1) * interval;
+            const totalTime = lastDelay + duration;
+            setTimeout(startWave, totalTime * 1000);
+        }
+        document.addEventListener("DOMContentLoaded", startWave);
+    </script>
     <style>
-        @import url('https://cdn.undz.cn/css2?family=Roboto:wght@400;500;700&display=swap');
+        /* ===== 进度条 ===== */
+        .progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            overflow: hidden;
+            transition: opacity 0.3s;
+        }
 
+        .progress>div {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #0067b8;
+            opacity: 0;
+            animation: progressDot 2s infinite;
+        }
+
+        .progress>div:nth-child(1) {
+            animation-delay: .05s;
+        }
+
+        .progress>div:nth-child(2) {
+            animation-delay: .20s;
+        }
+
+        .progress>div:nth-child(3) {
+            animation-delay: .35s;
+        }
+
+        .progress>div:nth-child(4) {
+            animation-delay: .50s;
+        }
+
+        .progress>div:nth-child(5) {
+            animation-delay: .65s;
+        }
+
+        @keyframes progressDot {
+
+            0%,
+            20% {
+                left: 0;
+                opacity: 0;
+                animation-timing-function: ease-out;
+            }
+
+            25% {
+                opacity: 1;
+            }
+
+            35% {
+                left: 45%;
+                animation-timing-function: linear;
+            }
+
+            65% {
+                left: 60%;
+                animation-timing-function: ease-in;
+            }
+
+            75% {
+                opacity: 1;
+            }
+
+            80%,
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .progress>div {
+                animation: none;
+                opacity: .6;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                border-radius: 0;
+            }
+        }
+
+        /* ===== 标题波浪 ===== */
+        .header-title {
+            font-weight: bold;
+            user-select: none;
+            font-size: 22px;
+            display: inline-block;
+            --text-color: #3f80ca;
+            color: var(--text-color);
+        }
+
+        .header {
+            font-size: 0;
+        }
+
+        @keyframes colorChange {
+            0% {
+                color: var(--text-color);
+            }
+
+            50% {
+                color: #8eaccf;
+            }
+
+            100% {
+                color: var(--text-color);
+            }
+        }
+
+        /* ===== 基础 ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", "Roboto", "Ebrima", "Nirmala UI", "Gadugi", "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", "Tunga", "Lao UI", "Raavi", "Iskoola Pota", "Latha", "Leelawadee", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", sans-serif, "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math";
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.25rem;
+            color: #1b1b1b;
         }
 
         body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-            background: #F4F2F9;
-            color-scheme: light;
+            overflow: hidden;
+            background: #f4f2f9;
             display: flex;
             justify-content: center;
+            color-scheme: light;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768"><rect width="1366" height="768" fill="%23000000"/><g fill="%23FFFFFF"><path fill-opacity="0.0392" d="M 1029.4 357.5 L 1366 759.1 L 1366 0 L 1137.7 0 Z"/><path fill-opacity="0.1569" d="M 1138.1 0 L 993.3 768 L 1366 768 L 1366 244 C 1290.7 121.6 1219.2 41.1 1178.7 0 Z"/><path fill-opacity="0.2000" d="M 949.8 768 c 92.6 -170.6 213 -440.3 269.4 -768 L 585 0 L 587.1 766 Z"/><path fill-opacity="0.2588" d="M 1175.6 768 C 1123.6 563.3 1027.4 275.2 856.2 0 L 476.4 0 L 471.1 768 Z"/><path fill-opacity="0.3569" d="M 777.5 768 C 661.9 348.8 427.2 21.4 401.2 25.4 L 323.1 768 Z"/><path fill-opacity="0.4392" d="M 178.44 766.86 L 308.7 768 C 381.7 604.6 481.6 344.3 562.2 0 L 0 0 Z"/><path fill-opacity="0.5098" d="M 146 0 L 0 0 L 0 768 L 394.2 768 C 327.7 475.3 228.5 201 146 0 Z"/></g><rect width="1366" height="768" fill="%234285F4" fill-opacity="0.8"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: 14.6% 22.8%;
+            padding-bottom: 28px;
         }
 
         .card {
-            background: #FEF7FF;
-            border-radius: 28px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05), 0 12px 24px rgba(103, 80, 164, 0.10);
-            max-width: 480px;
-            width: 100%;
-            padding: 36px 32px 28px;
-            border: 1px solid #EADDF2;
+            animation: fadeIn .3s ease-in;
+            position: relative;
+            max-width: calc(100% - 40px);
+            width: 440px;
+            padding: 44px;
+            background-color: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+            min-width: 320px;
+            overflow: hidden;
         }
 
-        .icon {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: #F6EDFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .pageTitle {
+            color: #1b1b1b;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 16px;
+            margin-bottom: 12px;
         }
 
-        .icon img {
-            width: 30px;
-            height: 30px;
+        .pageDescription {
+            margin-bottom: 12px;
+            margin-top: 0;
         }
 
-        h1 {
-            font-size: 22px;
-            font-weight: 500;
-            letter-spacing: 0.2px;
-            text-align: center;
-            margin-bottom: 6px;
-            color: #1D1B20;
+        /* ===== 分页 ===== */
+        .pagination-view {
+            position: relative;
+            overflow: hidden;
         }
 
-        .subtitle {
-            font-size: 13px;
-            line-height: 1.6;
-            text-align: center;
-            color: #49454F;
-            margin-bottom: 22px;
+        .pagination-view>div {
+            display: none;
         }
 
+        .pagination-view>div.slide-in-next {
+            animation: show-from-right .25s cubic-bezier(.5, 0, .5, 1) both;
+        }
+
+        .pagination-view>div.slide-in-back {
+            animation: show-from-left .25s cubic-bezier(.5, 0, .5, 1) both;
+        }
+
+        @keyframes show-from-right {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes show-from-left {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .pagination-view>div.slide-in-next,
+            .pagination-view>div.slide-in-back {
+                animation: none;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== 用户信息 ===== */
         .profile {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 14px;
-            background: #F3EDF7;
-            border: 1px solid #EADDF2;
-            border-radius: 16px;
-            margin-bottom: 18px;
+            padding: 12px;
+            background: #f4f2f9;
+            border: 1px solid rgba(0, 0, 0, .08);
+            border-radius: 8px;
+            margin-bottom: 16px;
         }
 
-        .profile img {
+        #avatar {
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: #E6E0E9;
+            background: #e6e0e9;
+            object-fit: cover;
+            flex-shrink: 0;
         }
 
         .profile-info {
@@ -93,17 +282,18 @@
         .profile-login {
             font-size: 15px;
             font-weight: 500;
-            color: #1D1B20;
+            color: #1b1b1b;
             word-break: break-all;
         }
 
         .profile-email {
             font-size: 12px;
-            color: #49454F;
+            color: #616161;
             margin-top: 2px;
             word-break: break-all;
         }
 
+        /* ===== 表单 ===== */
         .form-field {
             margin-bottom: 14px;
         }
@@ -113,94 +303,123 @@
             font-size: 12px;
             line-height: 16px;
             letter-spacing: 0.4px;
-            color: #49454F;
+            color: #616161;
             margin-bottom: 6px;
         }
 
         .form-field input {
             width: 100%;
             padding: 12px 14px;
-            border: 1px solid #79747E;
-            border-radius: 12px;
-            background: transparent;
-            color: #1D1B20;
-            font-size: 14px;
+            border: 1px solid rgba(0, 0, 0, .32);
+            border-radius: 4px;
+            background: #fff;
+            color: rgba(0, 0, 0, .87);
+            font-size: 15px;
             font-family: inherit;
+            line-height: 1.4;
             outline: none;
         }
 
         .form-field input:focus {
-            border-color: #6750A4;
-            box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.16);
+            border-color: #1976d2;
         }
 
         .form-hint {
             margin-top: 6px;
             font-size: 11px;
             line-height: 1.5;
-            color: #79747E;
+            color: #757575;
         }
 
-        .alert {
+        .alert-box {
             display: none;
-            margin: 4px 0 14px;
+            margin: 0 0 14px;
             padding: 12px 14px;
-            border-radius: 12px;
-            background: #FCE8E6;
-            border: 1px solid #F5C6CB;
-            color: #B3261E;
+            border-radius: 6px;
+            background: #fdecea;
+            border: 1px solid #f5c6cb;
+            color: #b3261e;
             font-size: 13px;
             line-height: 1.6;
         }
 
-        .alert.show {
+        .alert-box.show {
             display: block;
+        }
+
+        /* ===== 按钮 ===== */
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: inherit;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        button.primary {
+            background: #1976d2;
+            color: #fff;
+        }
+
+        button.primary:hover {
+            background: #1565c0;
+        }
+
+        button.primary:active {
+            background: #0d47a1;
+        }
+
+        button.primary:disabled {
+            background: #c9cfd6;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        button.secondary {
+            background: #818d99;
+            color: #fff;
+        }
+
+        button.secondary:hover {
+            background: #6b7784;
+        }
+
+        button.secondary:active {
+            background: #55606b;
+        }
+
+        button.text {
+            background: transparent;
+            color: #1976d2;
+        }
+
+        button.text:hover {
+            background: rgba(25, 118, 210, .08);
+        }
+
+        button.text:active {
+            background: rgba(25, 118, 210, .16);
+        }
+
+        .step1 button,
+        .errorPage button {
+            margin-top: 14px;
         }
 
         .actions {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 22px;
+            margin-top: 18px;
         }
 
-        button {
-            width: 100%;
-            border: none;
-            border-radius: 100px;
-            padding: 12px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .primary {
-            background: #6750A4;
-            color: #fff;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-        }
-
-        .primary:hover {
-            background: #4F378A;
-        }
-
-        .primary:disabled {
-            background: #CAC4D0;
-            color: #79747E;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .text {
-            background: transparent;
-            color: #6750A4;
-        }
-
-        .text:hover {
-            background: rgba(103, 80, 164, 0.08);
+        .actions button {
+            margin-top: 0;
         }
 
         .hint {
@@ -208,211 +427,329 @@
             font-size: 11px;
             line-height: 1.6;
             text-align: center;
-            color: #79747E;
+            color: #757575;
         }
 
         .hint a {
-            color: #6750A4;
+            color: #1976d2;
             text-decoration: none;
         }
 
-        .loading {
+        .hint a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
             text-align: center;
-            font-size: 13px;
-            color: #79747E;
-            padding: 20px 0;
+            width: 100%;
+            bottom: 0;
+            position: fixed;
+            left: 0;
+            padding: 8px 0;
+            color: #000;
+            pointer-events: none;
+        }
+
+        /* ===== 移动端 ===== */
+        @media (max-width: 600px) {
+            body {
+                background-image: none;
+                background-color: #fff;
+                align-items: flex-start;
+                padding-bottom: 0;
+            }
+
+            .card {
+                width: 100vw;
+                max-width: 100vw;
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: 24px;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            footer {
+                position: static;
+                padding: 12px 0;
+                pointer-events: auto;
+            }
         }
     </style>
 </head>
 
 <body>
+    <noscript>
+        <style>
+            .pagination-view>div {
+                display: unset !important;
+            }
+        </style>
+    </noscript>
     <div class="card">
-        <div class="icon">
-            <img id="providerIcon" src="/github.svg" alt="" />
+        <div class="progress" role="progressbar">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
         </div>
-        <h1>注册 AyAccount</h1>
-        <p id="subtitle" class="subtitle">该账号还没有绑定 AyAccount，填写用户名和密码后即可注册。</p>
-
-        <div id="loading" class="loading">正在读取账号信息…</div>
-
-        <div id="content" style="display: none;">
-            <div class="profile">
-                <img id="avatar" alt="" />
-                <div class="profile-info">
-                    <div id="login" class="profile-login"></div>
-                    <div id="email" class="profile-email"></div>
-                </div>
+        <div class="header">
+            <span class="header-title">A</span><span class="header-title">y</span><span
+                class="header-title">A</span><span class="header-title">c</span><span class="header-title">c</span><span
+                class="header-title">o</span><span class="header-title">u</span><span class="header-title">n</span><span
+                class="header-title">t</span>
+        </div>
+        <div class="pagination-view">
+            <div class="init">
+                <br />
+                <p>加载中，请稍后…</p>
             </div>
-
-            <div id="alert" class="alert"></div>
-
-            <form id="registerForm" method="POST" action="/api/auth/oauth/register">
-                <input type="hidden" id="token" name="token" />
-
-                <div class="form-field">
-                    <label for="usernameInput">用户名</label>
-                    <input id="usernameInput" name="username" type="text" maxlength="20" autocomplete="username"
-                        placeholder="4–20 位" />
+            <div class="step1">
+                <div class="pageTitle">注册 AyAccount</div>
+                <p class="pageDescription">该账号还没有绑定 AyAccount，填写用户名和密码后即可注册。</p>
+                <button class="start primary" type="button">开始</button>
+                <button class="cancel-btn secondary" type="button">取消</button>
+            </div>
+            <div class="step2">
+                <div class="profile">
+                    <img id="avatar" alt="" />
+                    <div class="profile-info">
+                        <div id="login" class="profile-login"></div>
+                        <div id="email" class="profile-email"></div>
+                    </div>
                 </div>
 
-                <div class="form-field">
-                    <label for="passwordInput">密码</label>
-                    <input id="passwordInput" name="password" type="password" maxlength="32"
-                        autocomplete="new-password" placeholder="6–32 位" />
-                    <div class="form-hint">可用 a-z A-Z 0-9 - _ = + @ # $ %</div>
-                </div>
+                <div id="formAlert" class="alert-box"></div>
 
-                <div class="form-field">
-                    <label for="passwordConfirm">确认密码</label>
-                    <input id="passwordConfirm" type="password" maxlength="32" autocomplete="new-password"
-                        placeholder="再输入一次" />
-                </div>
+                <form id="registerForm" method="POST" action="/api/auth/oauth/register">
+                    <div class="form-field">
+                        <label for="usernameInput">用户名</label>
+                        <input id="usernameInput" name="username" type="text" maxlength="20" autocomplete="username"
+                            placeholder="4–20 位" />
+                    </div>
 
-                <div class="actions">
-                    <button id="submitBtn" type="submit" class="primary">注册并登录</button>
-                    <button id="cancelBtn" type="button" class="text">取消</button>
-                </div>
-            </form>
+                    <div class="form-field">
+                        <label for="passwordInput">密码</label>
+                        <input id="passwordInput" name="password" type="password" maxlength="32"
+                            autocomplete="new-password" placeholder="6–32 位" />
+                        <div class="form-hint">可用 a-z A-Z 0-9 - _ = + @ # $ %</div>
+                    </div>
 
-            <p class="hint">
-                注册即表示同意
-                <a href="https://undz.cn/terms/zh-cn.html" target="_blank">《服务条款》</a>
-                和
-                <a href="https://undz.cn/privacy_policy/zh-cn.html" target="_blank">《隐私政策》</a>。
-            </p>
+                    <div class="form-field">
+                        <label for="passwordConfirm">确认密码</label>
+                        <input id="passwordConfirm" type="password" maxlength="32" autocomplete="new-password"
+                            placeholder="再输入一次" />
+                    </div>
+
+                    <div class="actions">
+                        <button id="submitBtn" type="submit" class="primary">注册并登录</button>
+                        <button class="cancel-btn text" type="button">取消</button>
+                    </div>
+                </form>
+
+                <p class="hint">
+                    注册即表示同意
+                    <a href="https://undz.cn/terms/zh-cn.html" target="_blank">《服务条款》</a>
+                    和
+                    <a href="https://undz.cn/privacy_policy/zh-cn.html" target="_blank">《隐私政策》</a>。
+                </p>
+            </div>
+            <div class="errorPage">
+                <div class="pageTitle" id="errorTitle">出错啦！</div>
+                <p class="pageDescription" id="errorDesc"></p>
+                <button class="cancel-btn text" type="button">关闭</button>
+            </div>
         </div>
     </div>
+    <footer>&copy; 2026 AeYunDian AyAccount. All rights reserved.</footer>
 
     <script>
-        (function () {
-            var PROVIDERS = {
-                github: { name: 'GitHub', icon: '/lib/ay-account/icon/github.svg' },
-                yzhyzxy: { name: 'Yzhyzxy', icon: '/lib/ay-account/icon/yzhyzxy.svg' },
-                google: { name: 'Google', icon: '/lib/ay-account/icon/google.svg' },
-                aliyun: { name: '阿里云', icon: '/lib/ay-account/icon/aliyun.svg' },
-                cloudflare: { name: 'Cloudflare', icon: '/lib/ay-account/icon/cloudflare.svg' },
-                jihulab: { name: '极狐 GitLab', icon: '/lib/ay-account/icon/gitlab.svg' },
-                facebook: { name: 'Facebook', icon: '/lib/ay-account/icon/facebook.svg' },
-                discord: { name: 'Discord', icon: '/lib/ay-account/icon/discord.svg' }
-            };
-            var PASSWORD_RE = /^[a-zA-Z0-9\-_=+@#$%]+$/;
+        const $ = (sel, ctx = document) => ctx.querySelector(sel);
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token') || '';
 
-            var params = new URLSearchParams(window.location.search);
-            var token = params.get('token') || '';
-            var loading = document.getElementById('loading');
-            var content = document.getElementById('content');
-            var alertBox = document.getElementById('alert');
-            var submitBtn = document.getElementById('submitBtn');
-            var cancelBtn = document.getElementById('cancelBtn');
-            var usernameInput = document.getElementById('usernameInput');
-            var passwordInput = document.getElementById('passwordInput');
-            var passwordConfirm = document.getElementById('passwordConfirm');
-            var pending = null;
+        const pages = {
+            init: $("div.init"),
+            s1: $("div.step1"),
+            s2: $("div.step2"),
+            errorPage: $("div.errorPage")
+        };
 
-            function closeWith(message) {
-                try {
-                    if (window.opener) {
-                        window.opener.postMessage({
-                            action: 'login_fail',
-                            provider: pending ? pending.provider : 'github',
-                            message: message || '用户取消注册'
-                        }, '*');
-                    }
-                } catch (e) { }
-                window.close();
-            }
+        const el = {
+            startBtn: $("button.start"),
+            submitBtn: $("button#submitBtn"),
+            avatar: $("#avatar"),
+            login: $("#login"),
+            email: $("#email"),
+            loading: $(".progress"),
+            formAlert: $("#formAlert"),
+            usernameInput: $("#usernameInput"),
+            passwordInput: $("#passwordInput"),
+            passwordConfirm: $("#passwordConfirm"),
+            ErrorTitle: $("#errorTitle"),
+            ErrorDesc: $("#errorDesc")
+        };
 
-            function showAlert(message) {
-                alertBox.textContent = message;
-                alertBox.classList.add('show');
-            }
+        const PROVIDERS = {
+            github: { name: 'GitHub', icon: '/lib/ay-account/icon/github.svg' },
+            yzhyzxy: { name: 'Yzhyzxy', icon: '/lib/ay-account/icon/yzhyzxy.svg' },
+            google: { name: 'Google', icon: '/lib/ay-account/icon/google.svg' },
+            aliyun: { name: '阿里云', icon: '/lib/ay-account/icon/aliyun.svg' },
+            cloudflare: { name: 'Cloudflare', icon: '/lib/ay-account/icon/cloudflare.svg' },
+            jihulab: { name: '极狐 GitLab', icon: '/lib/ay-account/icon/gitlab.svg' },
+            facebook: { name: 'Facebook', icon: '/lib/ay-account/icon/facebook.svg' },
+            discord: { name: 'Discord', icon: '/lib/ay-account/icon/discord.svg' }
+        };
 
-            function validate() {
-                var username = usernameInput.value.trim();
-                var password = passwordInput.value;
-                if (username.length < 4 || username.length > 20) {
-                    return '用户名需 4–20 位';
+        const PASSWORD_RE = /^[a-zA-Z0-9\-_=+@#$%]+$/;
+        let pending = null;
+        let currentPage = null;
+
+        function closeWith(message) {
+            try {
+                if (window.opener) {
+                    window.opener.postMessage({
+                        action: 'login_fail',
+                        provider: pending ? pending.provider : 'github',
+                        message: message || '用户取消注册'
+                    }, '*');
                 }
-                if (/\s/.test(username)) {
-                    return '用户名不能包含空格';
-                }
-                if (password.length < 6 || password.length > 32 || !PASSWORD_RE.test(password)) {
-                    return '密码需 6–32 位，且只能包含 a-z A-Z 0-9 - _ = + @ # $ %';
-                }
-                if (password !== passwordConfirm.value) {
-                    return '两次输入的密码不一致';
-                }
-                return '';
-            }
+            } catch (e) { }
+            window.close();
+        }
 
-            cancelBtn.addEventListener('click', function () {
+        function changePage(target, direction = "next") {
+            if (!pages[target]) return;
+            if (target === currentPage) return;
+            Object.keys(pages).forEach((key) => {
+                pages[key].style.display = "none";
+                pages[key].classList.remove("slide-in-next", "slide-in-back");
+            });
+            const activeEl = pages[target];
+            activeEl.style.display = "block";
+            void activeEl.offsetWidth;
+            activeEl.classList.add(direction === "back" ? "slide-in-back" : "slide-in-next");
+            currentPage = target;
+        }
+
+        function showError(text, title = "出错啦！") {
+            el.loading.style.display = "none";
+            el.ErrorTitle.textContent = title;
+            el.ErrorDesc.textContent = text;
+            changePage("errorPage", "next");
+        }
+
+        function showAlert(text) {
+            el.formAlert.textContent = text;
+            el.formAlert.classList.add('show');
+        }
+
+        function clearAlert() {
+            el.formAlert.classList.remove('show');
+            el.formAlert.textContent = '';
+        }
+
+        /* 所有取消/关闭按钮统一绑定 */
+        document.querySelectorAll(".cancel-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
                 closeWith('用户取消注册');
             });
+        });
 
-            [usernameInput, passwordInput, passwordConfirm].forEach(function (input) {
-                input.addEventListener('input', function () {
-                    alertBox.classList.remove('show');
-                });
-            });
+        /* step1 开始按钮 */
+        el.startBtn.addEventListener("click", function () {
+            changePage("s2", "next");
+        });
 
-            document.getElementById('registerForm').addEventListener('submit', function (event) {
-                event.preventDefault();
-                var bad = validate();
-                if (bad) {
-                    showAlert(bad);
-                    return;
-                }
+        /* 输入时清除提示 */
+        [el.usernameInput, el.passwordInput, el.passwordConfirm].forEach(function (input) {
+            input.addEventListener("input", clearAlert);
+        });
 
-                submitBtn.disabled = true;
-                submitBtn.textContent = '注册中…';
+        function validate() {
+            const username = el.usernameInput.value.trim();
+            const password = el.passwordInput.value;
+            if (username.length < 4 || username.length > 20) {
+                return '用户名需 4–20 位';
+            }
+            if (/\s/.test(username)) {
+                return '用户名不能包含空格';
+            }
+            if (password.length < 6 || password.length > 32 || !PASSWORD_RE.test(password)) {
+                return '密码需 6–32 位，且只能包含 a-z A-Z 0-9 - _ = + @ # $ %';
+            }
+            if (password !== el.passwordConfirm.value) {
+                return '两次输入的密码不一致';
+            }
+            return '';
+        }
 
-                fetch('/api/auth/oauth/register', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        token: token,
-                        username: usernameInput.value.trim(),
-                        password: passwordInput.value
-                    })
+        document.getElementById('registerForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            clearAlert();
+
+            const bad = validate();
+            if (bad) {
+                showAlert(bad);
+                return;
+            }
+
+            el.submitBtn.disabled = true;
+            el.submitBtn.textContent = '注册中…';
+
+            fetch('/api/auth/oauth/register', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    token: token,
+                    username: el.usernameInput.value.trim(),
+                    password: el.passwordInput.value
                 })
-                    .then(function (res) {
-                        return res.json().then(function (data) {
-                            return { ok: res.ok, data: data };
-                        });
-                    })
-                    .then(function (result) {
-                        if (!result.ok) {
-                            showAlert(result.data.error || '注册失败，请重试');
-                            submitBtn.disabled = false;
-                            submitBtn.textContent = '注册并登录';
-                            return;
-                        }
-
-                        try {
-                            if (window.opener) {
-                                window.opener.postMessage({
-                                    action: 'login_success',
-                                    provider: result.data.provider,
-                                    registered: true,
-                                    user: result.data.user
-                                }, '*');
-                            }
-                        } catch (e) { }
-                        window.close();
-                    })
-                    .catch(function () {
-                        showAlert('网络异常，请重试');
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = '注册并登录';
+            })
+                .then(function (res) {
+                    return res.json().then(function (data) {
+                        return { ok: res.ok, data: data };
                     });
-            });
+                })
+                .then(function (result) {
+                    if (!result.ok) {
+                        showAlert(result.data.error || '注册失败，请重试');
+                        el.submitBtn.disabled = false;
+                        el.submitBtn.textContent = '注册并登录';
+                        return;
+                    }
 
+                    try {
+                        if (window.opener) {
+                            window.opener.postMessage({
+                                action: 'login_success',
+                                provider: result.data.provider,
+                                registered: true,
+                                user: result.data.user
+                            }, '*');
+                        }
+                    } catch (e) { }
+                    window.close();
+                })
+                .catch(function () {
+                    showAlert('网络异常，请重试');
+                    el.submitBtn.disabled = false;
+                    el.submitBtn.textContent = '注册并登录';
+                });
+        });
+
+        changePage("init", "back");
+
+        (function init() {
             if (!token) {
-                loading.textContent = '缺少注册凭证，请重新登录';
+                showError('缺少注册凭证，请重新登录');
                 return;
             }
 
@@ -424,40 +761,37 @@
                 })
                 .then(function (result) {
                     if (!result.ok) {
-                        loading.textContent = result.data.error || '注册会话已过期，请重新登录';
+                        showError(result.data.error || '注册会话已过期，请重新登录');
                         return;
                     }
 
                     pending = result.data;
-                    var provider = PROVIDERS[pending.provider] || { name: pending.provider, icon: '/github.svg' };
+                    const provider = PROVIDERS[pending.provider] || { name: pending.provider, icon: '/github.svg' };
 
-                    document.getElementById('providerIcon').src = provider.icon;
-                    document.getElementById('providerIcon').alt = provider.name;
-                    document.getElementById('subtitle').textContent =
+                    const descEl = pages.s1.querySelector('.pageDescription');
+                    descEl.textContent =
                         '该 ' + provider.name + ' 账号还没有绑定 AyAccount，填写用户名和密码后即可注册。';
-                    document.getElementById('login').textContent = '@' + pending.login;
-                    document.getElementById('email').textContent = pending.email;
-                    document.getElementById('token').value = token;
-                    usernameInput.value = pending.proposed_username || '';
 
-                    var avatar = document.getElementById('avatar');
+                    el.login.textContent = '@' + (pending.login || '');
+                    el.email.textContent = pending.email || '';
+                    el.usernameInput.value = pending.proposed_username || '';
+
                     if (pending.avatar && /^https:\/\//i.test(pending.avatar)) {
-                        avatar.src = pending.avatar;
+                        el.avatar.src = pending.avatar;
                     } else {
-                        avatar.style.display = 'none';
+                        el.avatar.style.display = 'none';
                     }
 
                     if (pending.email_exists) {
-                        showAlert('该邮箱已经注册过 AyAccount。请先登录原账号，在「账号设置 → 关联账号」中绑定。');
-                        submitBtn.disabled = true;
-                        submitBtn.textContent = '邮箱已注册';
+                        showError('该邮箱已经注册过 AyAccount。请先登录原账号，在「账号设置 → 关联账号」中绑定。', '邮箱已注册');
+                        return;
                     }
 
-                    loading.style.display = 'none';
-                    content.style.display = 'block';
+                    el.loading.style.display = 'none';
+                    changePage("s1", "next");
                 })
                 .catch(function () {
-                    loading.textContent = '网络异常，请关闭窗口后重试';
+                    showError('网络异常，请关闭窗口后重试');
                 });
         })();
     </script>

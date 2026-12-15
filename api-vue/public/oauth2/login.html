@@ -593,7 +593,7 @@
                 }
                 // container: ".loginContainer",
                 const loginPromise = account.login({
-                    hideOauthClient: true, hideClose: true, hideSwitch: true, scrim: false,
+                    hideClose: true, hideSwitch: true, scrim: false, loadingToast: false,
                     style: `main.ay-card {
                         border-radius: 0 !important;
                         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
@@ -608,7 +608,7 @@
                       }`
                 });
                 const handler = async (event) => {
-                    // if (event.origin !== "https://online.undz.cn") return;
+                    if (event.origin !== "https://online.undz.cn") return;
                     try {
                         let data = event.data;
                         if (typeof data === "string" && data.startsWith("{")) {
