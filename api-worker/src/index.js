@@ -157,7 +157,7 @@ footer{text-align: center;width:100%;bottom:0;position:absolute;margin-bottom:5p
 <noscript><style>.pagination-view>div{display: unset !important}</style></noscript>
 <div class="card">
 <div class="header"><span class="header-title">A</span><span class="header-title">y</span><span class="header-title">S</span><span class="header-title">e</span><span class="header-title">r</span><span class="header-title">v</span><span class="header-title">i</span><span class="header-title">c</span><span class="header-title">e</span></div>
-<div class="pagination-view"><div class="step1"><div class="pageTitle">500 Internal Server Error</div><p class="pageDescription"><span>Worker threw exception: ${err.message}</span><span>Stack: ${err.stack || "no stack"}</span></p></div></div>
+<div class="pagination-view"><div class="step1"><div class="pageTitle">500 Internal Server Error</div><p class="pageDescription"><p>Worker threw exception: ${err.message}</p><p>Stack: ${err.stack || "no stack"}</p></p></div></div>
 </div><footer>&copy; 2026 AeYunDian. All rights reserved.</footer><script>
 const $=(sel,ctx=document)=>ctx.querySelector(sel);const pages={s1:$("div.step1")};let currentPage=null;function changePage(target,direction="next"){if(!pages[target])return;if(target===currentPage)return;Object.keys(pages).forEach((key)=>{pages[key].style.display="none";pages[key].classList.remove("slide-in-next","slide-in-back")});const activeEl=pages[target];activeEl.style.display="block";void activeEl.offsetWidth;activeEl.classList.add(direction==="back"?"slide-in-back":"slide-in-next");currentPage=target}changePage("s1","back");
 </script></body>
