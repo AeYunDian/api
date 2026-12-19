@@ -20,6 +20,7 @@ import ai from "./services/ai/ai.js";
 import ayFiles from "./services/files/ayFiles.js";
 import { handleShortLink } from "./services/console/shortlink.js";
 import adminServices from "./shared/admin.js";
+import qqPusher from "./services/qqpusher/qqPusher.js";
 
 // const corsHeaders_GPO = {
 //     'Access-Control-Allow-Origin': '*',
@@ -102,6 +103,7 @@ export default {
       // ai 服务
       if (hostname === "ai.undz.cn") return await ai.fetch(request, env);
 
+      if (hostname === "qqpusher.undz.cn") return await qqPusher.fetch(request, env);
       // 文件分享服务
       if (hostname === "files.undz.cn")
         return await ayFiles.fetch(request, env);
