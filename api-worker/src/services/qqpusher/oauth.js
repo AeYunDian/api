@@ -7,10 +7,8 @@ import {
     saveBinding,
 } from './kvStore.js';
 import { generateStateToken } from './crypto.js';
+import { sendQQMessage } from './qqApi.js';
 
-/**
- * 生成 OAuth 登录链接，并把 openid 等上下文存入 KV state
- */
 export async function createOAuthLoginUrl(env, kv, {
     openid,
     targetType,
@@ -39,9 +37,32 @@ export async function createOAuthLoginUrl(env, kv, {
     return `${QQ_CONFIG.OAUTH_BASE}${QQ_CONFIG.OAUTH_AUTHORIZE_PATH}?${params.toString()}`;
 }
 
-/**
- * 处理 OAuth 回调：/bind/callback?code=...&state=...
- */
+export async function revokeOAuthRefreshTokenBestEffort(env, refreshToken) {
+    if (!refreshToken) return;
+
+    try {
+        const { clientId, clientSecret } = getOAuthClientConfig(env, '');
+        const res = await fetch(`${QQ_CONFIG.OAUTH_BASE}/api/oauth/revoke`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                token: refreshToken,
+                token_type_hint: 'refresh_token',
+                client_id: clientId,
+                client_secret: clientSecret,
+            }),
+        });
+
+        if (!res.ok) {
+            console.warn(
+                `撤销 OAuth refresh_token 失败 [${res.status}]: ${await res.text()}`
+            );
+        }
+    } catch (err) {
+        console.warn('撤销 OAuth refresh_token 异常:', err?.message || err);
+    }
+}
+
 export async function handleOAuthCallback(request, env, kv) {
     const url = new URL(request.url);
     const code = url.searchParams.get('code');
@@ -102,14 +123,43 @@ export async function handleOAuthCallback(request, env, kv) {
 
     await saveBinding(kv, stateData.openid, binding);
 
+    // 绑定成功后的自动通知
+    const notifyTargetType = binding.targetType === 'group' ? 'group' : 'c2c';
+    const notifyTargetId =
+        notifyTargetType === 'group' ? binding.groupOpenid : binding.openid;
+
+    const displayName =
+        binding.username || (binding.sub ? `用户 ${binding.sub}` : '账号');
+
+    const notifyContent =
+        `账号 ${displayName} 登录成功，已绑定当前 QQ。\n` +
+        `如需退出登录，请发送 logout。\n` +
+        `如需获取 OpenID 及主动推送使用示例，请发送 myopenid。`;
+
+    if (notifyTargetId) {
+        try {
+            await sendQQMessage(env, kv, {
+                targetType: notifyTargetType,
+                targetId: notifyTargetId,
+                content: notifyContent,
+                // 故意不传 keyboard：敏感命令不给快捷输入按钮
+            });
+        } catch (err) {
+            console.error('登录成功通知发送失败:', err?.message || err);
+        }
+    }
+
     return htmlResponse(
-        `<h3>绑定成功</h3><p>账号：${escapeHtml(binding.username || String(binding.sub || ''))}</p><p>现在可以回到 QQ 了。</p>`
+        `<h3>绑定成功</h3>` +
+        `<p>账号：${escapeHtml(binding.username || String(binding.sub || ''))}</p>` +
+        `<p>已尝试通过 QQ 向你发送登录成功通知。如需退出登录请发送 logout，如需获取 OpenID 及示例请发送 myopenid。</p>` +
+        `<p>现在可以回到 QQ 了。</p>`
     );
 }
 
 function htmlResponse(html, status = 200) {
     return new Response(
-        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QQ Bot 绑定</title></head><body>${html}</body></html>`,
+        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AyQQMessagePusher 绑定</title></head><body>${html}</body></html>`,
         {
             status,
             headers: { 'Content-Type': 'text/html; charset=utf-8' },
