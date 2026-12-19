@@ -33,6 +33,10 @@ export async function saveBinding(kv, openid, bindingData) {
     return putJson(kv, KV_KEYS.BIND_PREFIX + openid, bindingData, TTL.BIND_INFO);
 }
 
+export async function deleteBinding(kv, openid) {
+    return kv.delete(KV_KEYS.BIND_PREFIX + openid);
+}
+
 // ================= OAuth State =================
 
 export async function saveOAuthState(kv, state, data) {
