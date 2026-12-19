@@ -5,6 +5,7 @@ import {
     saveOAuthState,
     consumeOAuthState,
     saveBinding,
+    saveGroupBinding,
 } from './kvStore.js';
 import { generateStateToken } from './crypto.js';
 import { sendQQMessage } from './qqApi.js';
@@ -123,7 +124,15 @@ export async function handleOAuthCallback(request, env, kv) {
 
     await saveBinding(kv, stateData.openid, binding);
 
-    // 绑定成功后的自动通知
+    // 群场景额外写入 group_openid -> binding 索引，供 type=group 主动推送校验
+    if (binding.targetType === 'group' && binding.groupOpenid) {
+        await saveGroupBinding(kv, binding.groupOpenid, {
+            ...binding,
+            memberOpenid: binding.openid,
+            openid: binding.groupOpenid,
+        });
+    }
+
     const notifyTargetType = binding.targetType === 'group' ? 'group' : 'c2c';
     const notifyTargetId =
         notifyTargetType === 'group' ? binding.groupOpenid : binding.openid;
@@ -142,7 +151,6 @@ export async function handleOAuthCallback(request, env, kv) {
                 targetType: notifyTargetType,
                 targetId: notifyTargetId,
                 content: notifyContent,
-                // 故意不传 keyboard：敏感命令不给快捷输入按钮
             });
         } catch (err) {
             console.error('登录成功通知发送失败:', err?.message || err);
@@ -159,7 +167,7 @@ export async function handleOAuthCallback(request, env, kv) {
 
 function htmlResponse(html, status = 200) {
     return new Response(
-        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AyQQMessagePusher 绑定</title></head><body>${html}</body></html>`,
+        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>QQ Bot 绑定</title></head><body>${html}</body></html>`,
         {
             status,
             headers: { 'Content-Type': 'text/html; charset=utf-8' },

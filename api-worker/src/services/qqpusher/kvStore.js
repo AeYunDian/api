@@ -3,6 +3,8 @@
 import { createKvStore } from '../../shared/kvWithD1.js';
 import { KV_KEYS, TTL } from './config.js';
 
+const GROUP_BIND_PREFIX = 'qq:bind_group:';
+
 export function getKv(env) {
     return createKvStore(env.db);
 }
@@ -23,7 +25,7 @@ export async function putJson(kv, key, value, expirationTtl) {
     });
 }
 
-// ================= 绑定关系 =================
+// ================= 用户/成员绑定 =================
 
 export async function getBinding(kv, openid) {
     return getJson(kv, KV_KEYS.BIND_PREFIX + openid);
@@ -35,6 +37,25 @@ export async function saveBinding(kv, openid, bindingData) {
 
 export async function deleteBinding(kv, openid) {
     return kv.delete(KV_KEYS.BIND_PREFIX + openid);
+}
+
+// ================= 群绑定索引 =================
+
+export async function getGroupBinding(kv, groupOpenid) {
+    return getJson(kv, GROUP_BIND_PREFIX + groupOpenid);
+}
+
+export async function saveGroupBinding(kv, groupOpenid, bindingData) {
+    return putJson(
+        kv,
+        GROUP_BIND_PREFIX + groupOpenid,
+        bindingData,
+        TTL.BIND_INFO
+    );
+}
+
+export async function deleteGroupBinding(kv, groupOpenid) {
+    return kv.delete(GROUP_BIND_PREFIX + groupOpenid);
 }
 
 // ================= OAuth State =================

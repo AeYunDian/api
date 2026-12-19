@@ -1,12 +1,12 @@
 // src/services/qqpusher/push.js
 
 import { sendQQMessage } from './qqApi.js';
-import { getBinding } from './kvStore.js';
+import { getBinding, getGroupBinding } from './kvStore.js';
 
 /**
  * GET /send?type=c2c|group&openid=xxx&content=hello
- * 无需 key，仅凭 openid / group_openid 发送
- * 但该 openid 必须存在绑定记录（已登录）
+ * c2c 时 openid 为用户 openid
+ * group 时 openid 为 group_openid
  */
 export async function handlePush(request, env, kv) {
     if (request.method !== 'GET') {
@@ -29,8 +29,11 @@ export async function handlePush(request, env, kv) {
         return new Response('Bad Request: type must be c2c or group', { status: 400 });
     }
 
-    // 判断该 openid 是否存在绑定记录（是否登录）
-    const binding = await getBinding(kv, openid);
+    const binding =
+        type === 'group'
+            ? await getGroupBinding(kv, openid)
+            : await getBinding(kv, openid);
+
     if (!binding) {
         return new Response('Forbidden: openid not bound or not logged in', {
             status: 403,
@@ -42,7 +45,6 @@ export async function handlePush(request, env, kv) {
             targetType: type,
             targetId: openid,
             content,
-            // 主动消息不带 msgId
         });
         return new Response('OK', { status: 200 });
     } catch (err) {

@@ -1,7 +1,11 @@
 // src/services/qqpusher/callback.js
 
 import { signCallbackValidation } from './crypto.js';
-import { getBinding, deleteBinding } from './kvStore.js';
+import {
+    getBinding,
+    deleteBinding,
+    deleteGroupBinding,
+} from './kvStore.js';
 import {
     createOAuthLoginUrl,
     revokeOAuthRefreshTokenBestEffort,
@@ -25,7 +29,6 @@ export async function handleQQWebhook(request, env, kv) {
         return new Response('Invalid JSON', { status: 400 });
     }
 
-    // op 13 回调地址验证
     if (payload.op === 13) {
         const { plain_token, event_ts } = payload.d || {};
         const signature = await signCallbackValidation(
@@ -39,7 +42,6 @@ export async function handleQQWebhook(request, env, kv) {
         );
     }
 
-    // op 0 事件分发
     if (payload.op === 0) {
         const eventType = payload.t;
         const d = payload.d || {};
@@ -101,9 +103,14 @@ async function processIncomingMessage(env, kv, ctx) {
 
     // ========== 已绑定 ==========
     if (binding) {
-        // 退出登录
         if (command === 'logout') {
             await deleteBinding(kv, openid);
+
+            const gid = groupOpenid || binding.groupOpenid;
+            if (gid) {
+                await deleteGroupBinding(kv, gid);
+            }
+
             await revokeOAuthRefreshTokenBestEffort(env, binding.refresh_token);
 
             const keyboard = buildKeyboardRow([
@@ -128,33 +135,32 @@ async function processIncomingMessage(env, kv, ctx) {
             return;
         }
 
-        // 查看自己的 openid 与推送示例
-        // 查看自己的 openid 与推送示例
         if (command === 'myopenid') {
             const baseOrigin =
                 requestOrigin && /^https?:\/\//i.test(requestOrigin)
                     ? requestOrigin
                     : 'https://qqpusher.undz.cn';
 
-            const sampleUrl =
-                `${baseOrigin}/send?type=${encodeURIComponent(targetType)}` +
-                `&openid=${encodeURIComponent(openid)}` +
-                `&content=hello`;
+            const lines = [];
 
-            const lines = [
-                `你的 OpenID：${openid}`,
-            ];
-
-            if (targetType === 'group' && groupOpenid) {
-                lines.push(`当前群 GroupOpenID：${groupOpenid}`);
+            if (targetType === 'group') {
+                lines.push(`你的群成员 MemberOpenID：${openid}`);
+                if (groupOpenid) {
+                    lines.push(`当前群 GroupOpenID：${groupOpenid}`);
+                    lines.push('');
+                    lines.push('群主动推送使用示例（默认发送 hello）：');
+                    lines.push(
+                        `${baseOrigin}/send?type=group&openid=${encodeURIComponent(groupOpenid)}&content=hello`
+                    );
+                }
+            } else {
+                lines.push(`你的 OpenID：${openid}`);
+                lines.push('');
+                lines.push('主动推送使用示例（默认发送 hello）：');
                 lines.push(
-                    `群推送示例：${baseOrigin}/send?type=group&openid=${encodeURIComponent(groupOpenid)}&content=hello`
+                    `${baseOrigin}/send?type=c2c&openid=${encodeURIComponent(openid)}&content=hello`
                 );
             }
-
-            lines.push('');
-            lines.push('主动推送使用示例（默认发送 hello）：');
-            lines.push(sampleUrl);
 
             await sendQQMessage(env, kv, {
                 targetType,
@@ -166,7 +172,6 @@ async function processIncomingMessage(env, kv, ctx) {
             return;
         }
 
-        // 已绑定且不是 logout / myopenid：忽略
         return;
     }
 
@@ -199,7 +204,6 @@ async function processIncomingMessage(env, kv, ctx) {
         return;
     }
 
-    // 未绑定且非 login：提示完整句子 + 填入 login 按钮
     const keyboard = buildKeyboardRow([
         buildCommandButton({
             id: 'btn_fill_login',
