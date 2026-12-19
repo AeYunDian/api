@@ -4,8 +4,9 @@ import { sendQQMessage } from './qqApi.js';
 import { getBinding } from './kvStore.js';
 
 /**
- * GET /send?key=xxx&type=c2c|group&openid=xxx&content=hello
- * 纯文本发送接口，key 与 env.KEY 比对，且 openid 必须已绑定/已登录
+ * GET /send?type=c2c|group&openid=xxx&content=hello
+ * 无需 key，仅凭 openid / group_openid 发送
+ * 但该 openid 必须存在绑定记录（已登录）
  */
 export async function handlePush(request, env, kv) {
     if (request.method !== 'GET') {
@@ -13,17 +14,12 @@ export async function handlePush(request, env, kv) {
     }
 
     const url = new URL(request.url);
-    const key = url.searchParams.get('key');
     const openid = url.searchParams.get('openid');
     const type = (url.searchParams.get('type') || 'c2c').toLowerCase();
     const content =
         url.searchParams.get('content') ??
         url.searchParams.get('msg') ??
         url.searchParams.get('text');
-
-    if (!env.KEY || key !== env.KEY) {
-        return new Response('Unauthorized', { status: 401 });
-    }
 
     if (!openid || !content) {
         return new Response('Bad Request: missing openid or content', { status: 400 });

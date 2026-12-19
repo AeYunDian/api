@@ -129,19 +129,15 @@ async function processIncomingMessage(env, kv, ctx) {
         }
 
         // 查看自己的 openid 与推送示例
+        // 查看自己的 openid 与推送示例
         if (command === 'myopenid') {
             const baseOrigin =
                 requestOrigin && /^https?:\/\//i.test(requestOrigin)
                     ? requestOrigin
                     : 'https://qqpusher.undz.cn';
 
-            const keyPart = env.KEY
-                ? `key=${encodeURIComponent(env.KEY)}`
-                : 'key=YOUR_KEY';
-
             const sampleUrl =
-                `${baseOrigin}/send?${keyPart}` +
-                `&type=${encodeURIComponent(targetType)}` +
+                `${baseOrigin}/send?type=${encodeURIComponent(targetType)}` +
                 `&openid=${encodeURIComponent(openid)}` +
                 `&content=hello`;
 
@@ -149,11 +145,10 @@ async function processIncomingMessage(env, kv, ctx) {
                 `你的 OpenID：${openid}`,
             ];
 
-            // 群场景额外展示 group_openid（不影响 c2c 示例）
             if (targetType === 'group' && groupOpenid) {
                 lines.push(`当前群 GroupOpenID：${groupOpenid}`);
                 lines.push(
-                    `群推送示例：${baseOrigin}/send?${keyPart}&type=group&openid=${encodeURIComponent(groupOpenid)}&content=hello`
+                    `群推送示例：${baseOrigin}/send?type=group&openid=${encodeURIComponent(groupOpenid)}&content=hello`
                 );
             }
 
