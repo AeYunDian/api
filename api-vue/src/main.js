@@ -35,6 +35,7 @@ const APP_MODULES = {
   console: () => import("./console/App.vue"),
   relay: () => import("./relay/App.vue"),
   ai: () => import("./ai/App.vue"),
+  wkc2027: () => import("./wk27/App.vue"),
   default: () => import("./default/App.vue"),
 };
 
@@ -48,10 +49,15 @@ const ROUTER_MODULES = {
 const TITLES = {
   relay: "AyRelay",
   ai: "AyIntelligence",
+  wkc2027: "wk2027",
   default: "404 Not Found",
 };
 
 const HOST_APP_RULES = [
+  {
+    match: (hostname) => hostname.toLowerCase().includes("wk27"),
+    app: "wkc2027",
+  },
   { match: (hostname) => hostname.includes("relay"), app: "relay" },
   { match: (hostname) => hostname.includes("console"), app: "console" },
   { match: (hostname) => hostname.includes("mysites"), app: "analytics" },

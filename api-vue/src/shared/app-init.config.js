@@ -77,7 +77,18 @@ export const appInitConfig = [
     name: "global-props",
     apps: ["*"],
     run: ({ appName }) => {
-      console.log(appName);
+      console.log(
+        "%c Application: %s %c",
+        "background: #007acc; color: #fff; padding: 2px 4px; border-radius: 3px;",
+        appName,
+        "background: #f0f0f0; color: #333; padding: 2px 4px; border-radius: 3px;"
+      );
+      console.log(
+        "%c Build Version: %s %c",
+        "background: #42b983; color: #fff; padding: 2px 4px; border-radius: 3px;",
+        import.meta.env.VITE_BUILD_VERSION || '未注入',
+        "background: #f0f0f0; color: #333; padding: 2px 4px; border-radius: 3px;"
+      );
     },
   },
 ];
